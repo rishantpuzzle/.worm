@@ -1,0 +1,2710 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Rishi Zone IO</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#83c95f;
+    font-family:Arial,sans-serif;
+    touch-action:none;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+/* LOADING */
+
+#loading{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#172017;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.loadingBox{
+    width:85%;
+    max-width:380px;
+    text-align:center;
+}
+
+.loadingTitle{
+    font-size:43px;
+    font-weight:1000;
+}
+
+.loadingTitle span{
+    color:#00e5a8;
+}
+
+.loadingSub{
+    color:#9ca99d;
+    margin-top:8px;
+}
+
+.loadingBar{
+    height:9px;
+    margin-top:25px;
+    background:#2d392d;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#loadFill{
+    height:100%;
+    width:0%;
+    background:#00e5a8;
+    transition:.1s;
+}
+
+#loadPercent{
+    margin-top:8px;
+    color:#9ba99d;
+    font-size:12px;
+}
+
+/* HUD */
+
+#hud{
+    position:fixed;
+    top:12px;
+    left:12px;
+    right:12px;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+}
+
+.hud{
+    background:rgba(18,28,18,.84);
+    color:white;
+    padding:9px 13px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+
+.logo{
+    font-size:18px;
+    font-weight:1000;
+}
+
+.logo span{
+    color:#00e5a8;
+}
+
+.small{
+    font-size:12px;
+    margin-top:4px;
+    color:#d2dbd1;
+}
+
+.coin{
+    color:#ffd43b;
+    font-weight:bold;
+}
+
+.boostLabel{
+    font-size:11px;
+    color:#eee;
+}
+
+.boostBar{
+    width:120px;
+    height:6px;
+    margin-top:5px;
+    background:#3b4439;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#boostFill{
+    height:100%;
+    width:100%;
+    background:#ffd43b;
+}
+
+/* SCREENS */
+
+.screen{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(10,15,10,.82);
+    backdrop-filter:blur(8px);
+}
+
+.panel{
+    width:min(450px,92%);
+    max-height:92vh;
+    overflow:auto;
+    padding:27px;
+    border-radius:25px;
+    background:#172218;
+    color:white;
+    text-align:center;
+    box-shadow:0 25px 80px rgba(0,0,0,.5);
+}
+
+.panel h1{
+    font-size:40px;
+    font-weight:1000;
+}
+
+.panel h1 span{
+    color:#00e5a8;
+}
+
+.subtitle{
+    color:#9da99e;
+    font-size:13px;
+    margin-top:7px;
+}
+
+input{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #3b493b;
+    outline:none;
+    background:#0e160f;
+    color:white;
+    text-align:center;
+    font-size:16px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:0;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.play{
+    background:#00e5a8;
+    color:#03130e;
+}
+
+.dark{
+    background:#283729;
+    color:white;
+}
+
+.bigCoins{
+    margin-top:15px;
+    color:#ffd43b;
+    font-weight:bold;
+}
+
+/* SHOP */
+
+.tabs{
+    display:flex;
+    gap:8px;
+    margin-top:20px;
+}
+
+.tab{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    background:#29372a;
+    color:#aeb9af;
+    font-weight:bold;
+}
+
+.tab.active{
+    background:#00e5a8;
+    color:#04130e;
+}
+
+.shopGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+
+.shopItem{
+    padding:10px 5px;
+    background:#0d160e;
+    border:1px solid #354435;
+    border-radius:14px;
+}
+
+.shopItem.selected{
+    border-color:#00e5a8;
+}
+
+.snakePreview{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    margin:auto;
+}
+
+.facePreview{
+    width:48px;
+    height:48px;
+    margin:auto;
+    border-radius:50%;
+    background:#344834;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+}
+
+.itemName{
+    font-size:11px;
+    margin-top:7px;
+}
+
+.itemPrice{
+    color:#ffd43b;
+    font-size:11px;
+    margin-top:4px;
+}
+
+/* MOBILE */
+
+#controls{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:80;
+    pointer-events:none;
+}
+
+#boostButton{
+    position:absolute;
+    left:23px;
+    bottom:30px;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    border:2px solid #ffd43b;
+    background:rgba(80,65,0,.42);
+    color:#ffd43b;
+    font-weight:1000;
+    pointer-events:auto;
+}
+
+#joystick{
+    position:absolute;
+    right:20px;
+    bottom:25px;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    border:2px solid rgba(255,255,255,.3);
+    pointer-events:auto;
+}
+
+#stick{
+    position:absolute;
+    left:39px;
+    top:39px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:rgba(255,255,255,.38);
+    border:2px solid rgba(255,255,255,.65);
+}
+
+.hidden{
+    display:none!important;
+}
+
+@media(max-width:700px){
+    #controls{
+        display:block;
+    }
+
+    .panel{
+        padding:23px 17px;
+    }
+
+    .panel h1{
+        font-size:34px;
+    }
+
+    .boostBar{
+        width:85px;
+    }
+
+    .small{
+        font-size:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    <div class="loadingBox">
+        <div class="loadingTitle">
+            RISHI <span>ZONE</span>
+        </div>
+        <div class="loadingSub">
+            Loading game...
+        </div>
+        <div class="loadingBar">
+            <div id="loadFill"></div>
+        </div>
+        <div id="loadPercent">0%</div>
+    </div>
+</div>
+
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+
+<div id="hud" class="hidden">
+
+    <div class="hud">
+
+        <div class="logo">
+            RISHI <span>ZONE IO</span>
+        </div>
+
+        <div class="small">
+            Score:
+            <b id="score">0</b>
+            &nbsp; | &nbsp;
+            Length:
+            <b id="length">15</b>
+        </div>
+
+        <div class="small coin">
+            🪙 <span id="coins">0</span>
+        </div>
+
+    </div>
+
+    <div class="hud">
+
+        <div class="boostLabel">
+            ⚡ BOOST
+        </div>
+
+        <div class="boostBar">
+            <div id="boostFill"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MOBILE -->
+
+<div id="controls">
+
+    <button id="boostButton">
+        ⚡<br>BOOST
+    </button>
+
+    <div id="joystick">
+        <div id="stick"></div>
+    </div>
+
+</div>
+
+
+<!-- START -->
+
+<div id="startScreen" class="screen hidden">
+
+    <div class="panel">
+
+        <h1>
+            RISHI <span>ZONE</span>
+        </h1>
+
+        <div class="subtitle">
+            Eat • Grow • Collect • Survive
+        </div>
+
+        <input id="nameInput"
+               maxlength="14"
+               value="Rishi"
+               placeholder="Snake name">
+
+        <div class="bigCoins">
+            🪙 <span id="menuCoins">0</span>
+        </div>
+
+        <button class="btn play"
+                onclick="startGame()">
+            ▶ PLAY NOW
+        </button>
+
+        <button class="btn dark"
+                onclick="openShop()">
+            🐍 SNAKE & FACE SHOP
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- SHOP -->
+
+<div id="shopScreen" class="screen hidden">
+
+    <div class="panel">
+
+        <h1>
+            <span>SHOP</span>
+        </h1>
+
+        <div class="bigCoins">
+            🪙 <span id="shopCoins">0</span>
+        </div>
+
+        <div class="tabs">
+
+            <div id="snakeTab"
+                 class="tab active"
+                 onclick="showShop('snake')">
+                🐍 SNAKES
+            </div>
+
+            <div id="faceTab"
+                 class="tab"
+                 onclick="showShop('face')">
+                😀 FACES
+            </div>
+
+        </div>
+
+        <div id="shopGrid"
+             class="shopGrid">
+        </div>
+
+        <button class="btn dark"
+                onclick="closeShop()">
+            ← BACK
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- GAME OVER -->
+
+<div id="gameOver" class="screen hidden">
+
+    <div class="panel">
+
+        <h1>
+            GAME <span>OVER</span>
+        </h1>
+
+        <div style="
+            font-size:50px;
+            font-weight:1000;
+            color:#00e5a8;
+            margin-top:15px;"
+            id="finalScore">
+            0
+        </div>
+
+        <div>
+            Best:
+            <b id="bestScore">0</b>
+        </div>
+
+        <div class="bigCoins">
+            🪙 +<span id="earnedCoins">0</span>
+        </div>
+
+        <button class="btn play"
+                onclick="startGame()">
+            🔄 PLAY AGAIN
+        </button>
+
+        <button class="btn dark"
+                onclick="openShop()">
+            🛒 SHOP
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let W=innerWidth;
+let H=innerHeight;
+
+function resize(){
+
+    W=innerWidth;
+    H=innerHeight;
+
+    const dpr=devicePixelRatio||1;
+
+    canvas.width=W*dpr;
+    canvas.height=H*dpr;
+
+    canvas.style.width=W+"px";
+    canvas.style.height=H+"px";
+
+    ctx.setTransform(
+        dpr,0,0,dpr,0,0
+    );
+}
+
+addEventListener("resize",resize);
+resize();
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+let loading=0;
+
+const loader=setInterval(()=>{
+
+    loading+=4;
+
+    if(loading>=100){
+
+        loading=100;
+
+        clearInterval(loader);
+
+        setTimeout(()=>{
+
+            document
+                .getElementById("loading")
+                .remove();
+
+            document
+                .getElementById("startScreen")
+                .classList.remove("hidden");
+
+        },300);
+
+    }
+
+    document
+        .getElementById("loadFill")
+        .style.width=loading+"%";
+
+    document
+        .getElementById("loadPercent")
+        .textContent=loading+"%";
+
+},60);
+
+
+/* =========================================================
+   GAME
+========================================================= */
+
+const WORLD=5000;
+
+let running=false;
+let lastTime=0;
+
+let player=null;
+let bots=[];
+let foods=[];
+let groundCoins=[];
+
+let score=0;
+
+let coins=
+    Number(localStorage.getItem("rishiCoins")||0);
+
+let best=
+    Number(localStorage.getItem("rishiBest")||0);
+
+let playerName="Rishi";
+
+
+/* CAMERA */
+
+let camera={
+    x:WORLD/2,
+    y:WORLD/2
+};
+
+
+/* =========================================================
+   DATA
+========================================================= */
+
+const snakes={
+
+    green:{
+        name:"Green",
+        color:"#19d77e",
+        price:0
+    },
+
+    red:{
+        name:"Fire",
+        color:"#ff4d4d",
+        price:100
+    },
+
+    blue:{
+        name:"Ocean",
+        color:"#299cff",
+        price:150
+    },
+
+    purple:{
+        name:"Purple",
+        color:"#a45cff",
+        price:250
+    },
+
+    pink:{
+        name:"Pink",
+        color:"#ff58b8",
+        price:350
+    },
+
+    gold:{
+        name:"Golden",
+        color:"#ffd43b",
+        price:500
+    }
+
+};
+
+const faces={
+
+    normal:{
+        name:"Normal",
+        icon:"🙂",
+        price:0
+    },
+
+    happy:{
+        name:"Happy",
+        icon:"😄",
+        price:100
+    },
+
+    cool:{
+        name:"Cool",
+        icon:"😎",
+        price:150
+    },
+
+    angry:{
+        name:"Angry",
+        icon:"😠",
+        price:200
+    },
+
+    robot:{
+        name:"Robot",
+        icon:"🤖",
+        price:300
+    },
+
+    cute:{
+        name:"Cute",
+        icon:"🥰",
+        price:400
+    }
+
+};
+
+
+let selectedSnake=
+    localStorage.getItem("rishiSnake")||"green";
+
+let selectedFace=
+    localStorage.getItem("rishiFace")||"normal";
+
+let ownedSnakes=
+    JSON.parse(
+        localStorage.getItem("rishiOwnedSnakes")
+        ||'["green"]'
+    );
+
+let ownedFaces=
+    JSON.parse(
+        localStorage.getItem("rishiOwnedFaces")
+        ||'["normal"]'
+    );
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+let mouseX=W/2;
+let mouseY=H/2;
+
+let boost=false;
+
+addEventListener("mousemove",e=>{
+
+    mouseX=e.clientX;
+    mouseY=e.clientY;
+
+});
+
+
+addEventListener("mousedown",()=>{
+
+    if(running)
+        boost=true;
+
+});
+
+
+addEventListener("mouseup",()=>{
+
+    boost=false;
+
+});
+
+
+addEventListener("keydown",e=>{
+
+    if(e.code==="Space"){
+
+        e.preventDefault();
+
+        boost=true;
+
+    }
+
+});
+
+
+addEventListener("keyup",e=>{
+
+    if(e.code==="Space")
+        boost=false;
+
+});
+
+
+/* =========================================================
+   JOYSTICK
+========================================================= */
+
+const joystick=
+    document.getElementById("joystick");
+
+const stick=
+    document.getElementById("stick");
+
+let joyX=0;
+let joyY=0;
+let joyActive=false;
+
+
+function moveJoystick(x,y){
+
+    const r=
+        joystick.getBoundingClientRect();
+
+    let dx=
+        x-(r.left+r.width/2);
+
+    let dy=
+        y-(r.top+r.height/2);
+
+    const max=40;
+
+    const d=Math.hypot(dx,dy);
+
+    if(d>max){
+
+        dx=dx/d*max;
+        dy=dy/d*max;
+
+    }
+
+    joyX=dx/max;
+    joyY=dy/max;
+
+    stick.style.transform=
+        `translate(${dx}px,${dy}px)`;
+
+}
+
+
+joystick.addEventListener(
+    "touchstart",
+    e=>{
+
+        e.preventDefault();
+
+        joyActive=true;
+
+        const t=e.touches[0];
+
+        moveJoystick(
+            t.clientX,
+            t.clientY
+        );
+
+    },
+    {passive:false}
+);
+
+
+joystick.addEventListener(
+    "touchmove",
+    e=>{
+
+        e.preventDefault();
+
+        const t=e.touches[0];
+
+        moveJoystick(
+            t.clientX,
+            t.clientY
+        );
+
+    },
+    {passive:false}
+);
+
+
+joystick.addEventListener(
+    "touchend",
+    e=>{
+
+        e.preventDefault();
+
+        joyActive=false;
+
+        joyX=0;
+        joyY=0;
+
+        stick.style.transform=
+            "translate(0,0)";
+
+    },
+    {passive:false}
+);
+
+
+/* BOOST */
+
+const boostButton=
+    document.getElementById("boostButton");
+
+boostButton.addEventListener(
+    "touchstart",
+    e=>{
+
+        e.preventDefault();
+
+        boost=true;
+
+    },
+    {passive:false}
+);
+
+boostButton.addEventListener(
+    "touchend",
+    e=>{
+
+        e.preventDefault();
+
+        boost=false;
+
+    },
+    {passive:false}
+);
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function rand(min,max){
+    return Math.random()*(max-min)+min;
+}
+
+function dist(a,b){
+    return Math.hypot(
+        a.x-b.x,
+        a.y-b.y
+    );
+}
+
+function clamp(v,min,max){
+    return Math.max(
+        min,
+        Math.min(max,v)
+    );
+}
+
+
+/* =========================================================
+   FOOD
+========================================================= */
+
+function createFood(){
+
+    return {
+
+        x:rand(80,WORLD-80),
+        y:rand(80,WORLD-80),
+
+        radius:rand(5,9),
+
+        color:[
+            "#ff5c5c",
+            "#ffd43b",
+            "#4da6ff",
+            "#ff6fca",
+            "#6ddd5d",
+            "#b56cff"
+        ][
+            Math.floor(
+                Math.random()*6
+            )
+        ],
+
+        value:5+Math.floor(
+            Math.random()*15
+        )
+
+    };
+
+}
+
+
+function createFoodAt(x,y){
+
+    return {
+
+        x:x,
+        y:y,
+
+        radius:rand(5,8),
+
+        color:"#ffd43b",
+
+        value:10
+
+    };
+
+}
+
+
+/* =========================================================
+   COINS
+========================================================= */
+
+function createCoin(){
+
+    return {
+
+        x:rand(80,WORLD-80),
+        y:rand(80,WORLD-80),
+
+        radius:12,
+
+        spin:Math.random()*6
+
+    };
+
+}
+
+
+/* =========================================================
+   WORM
+========================================================= */
+
+function createWorm(
+    x,
+    y,
+    color,
+    isBot=false
+){
+
+    const count=
+        isBot?
+        Math.floor(rand(12,25)):
+        15;
+
+    const segments=[];
+
+    for(let i=0;i<count;i++){
+
+        segments.push({
+
+            x:x-i*10,
+            y:y
+
+        });
+
+    }
+
+    return {
+
+        x:x,
+        y:y,
+
+        angle:rand(0,Math.PI*2),
+
+        targetAngle:rand(0,Math.PI*2),
+
+        color:color,
+
+        radius:15,
+
+        segments:segments,
+
+        normalSpeed:
+            isBot?105:145,
+
+        boostSpeed:
+            isBot?150:245,
+
+        boostEnergy:100,
+
+        isBot:isBot,
+
+        aiTimer:rand(1,3),
+
+        name:
+            isBot?
+            "BOT "+Math.floor(rand(100,999)):
+            playerName,
+
+        face:
+            isBot?
+            faces[
+                Object.keys(faces)[
+                    Math.floor(
+                        Math.random()*
+                        Object.keys(faces).length
+                    )
+                ]
+            ].icon:
+            faces[selectedFace].icon
+
+    };
+
+}
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+function startGame(){
+
+    playerName=
+        document
+            .getElementById("nameInput")
+            .value
+            .trim()||"Rishi";
+
+
+    document
+        .getElementById("startScreen")
+        .classList.add("hidden");
+
+    document
+        .getElementById("gameOver")
+        .classList.add("hidden");
+
+    document
+        .getElementById("hud")
+        .classList.remove("hidden");
+
+
+    score=0;
+
+    foods=[];
+    bots=[];
+    groundCoins=[];
+
+
+    player=createWorm(
+        WORLD/2,
+        WORLD/2,
+        snakes[selectedSnake].color,
+        false
+    );
+
+
+    player.face=
+        faces[selectedFace].icon;
+
+
+    /* FOOD */
+
+    for(let i=0;i<500;i++){
+
+        foods.push(
+            createFood()
+        );
+
+    }
+
+
+    /* COINS */
+
+    for(let i=0;i<90;i++){
+
+        groundCoins.push(
+            createCoin()
+        );
+
+    }
+
+
+    /* BOTS */
+
+    for(let i=0;i<15;i++){
+
+        let x;
+        let y;
+
+        do{
+
+            x=rand(300,WORLD-300);
+            y=rand(300,WORLD-300);
+
+        }while(
+            Math.hypot(
+                x-player.x,
+                y-player.y
+            )<600
+        );
+
+
+        const keys=
+            Object.keys(snakes);
+
+        const skin=
+            keys[
+                Math.floor(
+                    Math.random()*keys.length
+                )
+            ];
+
+
+        bots.push(
+            createWorm(
+                x,
+                y,
+                snakes[skin].color,
+                true
+            )
+        );
+
+    }
+
+
+    camera.x=player.x;
+    camera.y=player.y;
+
+    running=true;
+
+    lastTime=performance.now();
+
+    requestAnimationFrame(gameLoop);
+
+}
+
+
+/* =========================================================
+   PLAYER UPDATE
+========================================================= */
+
+function updatePlayer(dt){
+
+    let target;
+
+
+    if(joyActive){
+
+        if(
+            Math.hypot(joyX,joyY)>.08
+        ){
+
+            target=
+                Math.atan2(
+                    joyY,
+                    joyX
+                );
+
+        }else{
+
+            target=player.angle;
+
+        }
+
+    }else{
+
+        const dx=
+            mouseX-W/2;
+
+        const dy=
+            mouseY-H/2;
+
+        if(
+            Math.hypot(dx,dy)>8
+        ){
+
+            target=
+                Math.atan2(dy,dx);
+
+        }else{
+
+            target=player.angle;
+
+        }
+
+    }
+
+
+    let difference=
+        target-player.angle;
+
+
+    while(difference>Math.PI)
+        difference-=Math.PI*2;
+
+    while(difference<-Math.PI)
+        difference+=Math.PI*2;
+
+
+    player.angle+=
+        difference*
+        Math.min(1,dt*8);
+
+
+    const usingBoost=
+        boost &&
+        player.boostEnergy>0;
+
+
+    const speed=
+        usingBoost?
+        player.boostSpeed:
+        player.normalSpeed;
+
+
+    player.x+=
+        Math.cos(player.angle)*
+        speed*
+        dt;
+
+    player.y+=
+        Math.sin(player.angle)*
+        speed*
+        dt;
+
+
+    if(usingBoost){
+
+        player.boostEnergy-=dt*30;
+
+    }else{
+
+        player.boostEnergy+=dt*17;
+
+    }
+
+
+    player.boostEnergy=
+        clamp(
+            player.boostEnergy,
+            0,
+            100
+        );
+
+
+    player.x=
+        clamp(
+            player.x,
+            30,
+            WORLD-30
+        );
+
+    player.y=
+        clamp(
+            player.y,
+            30,
+            WORLD-30
+        );
+
+
+    updateSegments(player);
+
+}
+
+
+/* =========================================================
+   SEGMENTS
+========================================================= */
+
+function updateSegments(worm){
+
+    worm.segments[0].x=
+        worm.x;
+
+    worm.segments[0].y=
+        worm.y;
+
+
+    const spacing=10;
+
+
+    for(
+        let i=1;
+        i<worm.segments.length;
+        i++
+    ){
+
+        const prev=
+            worm.segments[i-1];
+
+        const cur=
+            worm.segments[i];
+
+
+        const dx=
+            prev.x-cur.x;
+
+        const dy=
+            prev.y-cur.y;
+
+        const d=
+            Math.hypot(dx,dy);
+
+
+        if(d>spacing){
+
+            cur.x+=
+                dx/d*
+                (d-spacing);
+
+            cur.y+=
+                dy/d*
+                (d-spacing);
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   BOT UPDATE
+========================================================= */
+
+function updateBot(bot,dt){
+
+    bot.aiTimer-=dt;
+
+
+    if(bot.aiTimer<=0){
+
+        bot.aiTimer=rand(.8,2.5);
+
+        bot.targetAngle+=
+            rand(-1.3,1.3);
+
+    }
+
+
+    let nearest=null;
+    let nearestD=450;
+
+
+    for(const food of foods){
+
+        const d=dist(bot,food);
+
+        if(d<nearestD){
+
+            nearest=food;
+            nearestD=d;
+
+        }
+
+    }
+
+
+    if(nearest){
+
+        bot.targetAngle=
+            Math.atan2(
+                nearest.y-bot.y,
+                nearest.x-bot.x
+            );
+
+    }
+
+
+    if(bot.x<250)
+        bot.targetAngle=0;
+
+    if(bot.x>WORLD-250)
+        bot.targetAngle=Math.PI;
+
+    if(bot.y<250)
+        bot.targetAngle=Math.PI/2;
+
+    if(bot.y>WORLD-250)
+        bot.targetAngle=-Math.PI/2;
+
+
+    let difference=
+        bot.targetAngle-bot.angle;
+
+
+    while(difference>Math.PI)
+        difference-=Math.PI*2;
+
+    while(difference<-Math.PI)
+        difference+=Math.PI*2;
+
+
+    bot.angle+=
+        difference*
+        dt*2.5;
+
+
+    bot.x+=
+        Math.cos(bot.angle)*
+        bot.normalSpeed*
+        dt;
+
+    bot.y+=
+        Math.sin(bot.angle)*
+        bot.normalSpeed*
+        dt;
+
+
+    bot.x=
+        clamp(
+            bot.x,
+            30,
+            WORLD-30
+        );
+
+    bot.y=
+        clamp(
+            bot.y,
+            30,
+            WORLD-30
+        );
+
+
+    updateSegments(bot);
+
+}
+
+
+/* =========================================================
+   EAT FOOD
+========================================================= */
+
+function eatFood(worm){
+
+    for(
+        let i=foods.length-1;
+        i>=0;
+        i--
+    ){
+
+        const food=foods[i];
+
+
+        if(
+            Math.hypot(
+                worm.x-food.x,
+                worm.y-food.y
+            )
+            <
+            worm.radius+food.radius+7
+        ){
+
+            foods.splice(i,1);
+
+
+            const growth=
+                Math.max(
+                    1,
+                    Math.floor(
+                        food.value/6
+                    )
+                );
+
+
+            for(let j=0;j<growth;j++){
+
+                const last=
+                    worm.segments[
+                        worm.segments.length-1
+                    ];
+
+                worm.segments.push({
+
+                    x:last.x,
+                    y:last.y
+
+                });
+
+            }
+
+
+            if(!worm.isBot){
+
+                score+=food.value;
+
+            }
+
+
+            foods.push(
+                createFood()
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   COINS
+========================================================= */
+
+function collectCoins(){
+
+    for(
+        let i=groundCoins.length-1;
+        i>=0;
+        i--
+    ){
+
+        const coin=groundCoins[i];
+
+
+        if(
+            Math.hypot(
+                player.x-coin.x,
+                player.y-coin.y
+            )
+            <
+            player.radius+coin.radius+8
+        ){
+
+            groundCoins.splice(i,1);
+
+            coins++;
+
+            score+=10;
+
+            saveCoins();
+
+
+            groundCoins.push(
+                createCoin()
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   COLLISIONS
+========================================================= */
+
+function collisions(){
+
+    /* PLAYER VS BOT BODY */
+
+    for(const bot of bots){
+
+        for(
+            let i=3;
+            i<bot.segments.length;
+            i++
+        ){
+
+            const s=
+                bot.segments[i];
+
+
+            if(
+                Math.hypot(
+                    player.x-s.x,
+                    player.y-s.y
+                )
+                <
+                player.radius+10
+            ){
+
+                gameOver();
+
+                return;
+
+            }
+
+        }
+
+    }
+
+
+    /* BOT HEAD VS PLAYER */
+
+    for(const bot of bots){
+
+        for(
+            let i=4;
+            i<player.segments.length;
+            i++
+        ){
+
+            const s=
+                player.segments[i];
+
+
+            if(
+                Math.hypot(
+                    bot.x-s.x,
+                    bot.y-s.y
+                )
+                <
+                bot.radius+10
+            ){
+
+                killBot(bot);
+
+                return;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   KILL BOT
+========================================================= */
+
+function killBot(bot){
+
+    const index=
+        bots.indexOf(bot);
+
+    if(index===-1)
+        return;
+
+
+    bots.splice(index,1);
+
+
+    for(
+        const segment of bot.segments
+    ){
+
+        foods.push(
+            createFoodAt(
+                segment.x,
+                segment.y
+            )
+        );
+
+    }
+
+
+    setTimeout(()=>{
+
+        if(!running)
+            return;
+
+
+        const keys=
+            Object.keys(snakes);
+
+        const skin=
+            keys[
+                Math.floor(
+                    Math.random()*keys.length
+                )
+            ];
+
+
+        bots.push(
+            createWorm(
+                rand(300,WORLD-300),
+                rand(300,WORLD-300),
+                snakes[skin].color,
+                true
+            )
+        );
+
+    },1000);
+
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+function updateCamera(dt){
+
+    camera.x+=
+        (player.x-camera.x)*
+        Math.min(
+            1,
+            dt*6
+        );
+
+    camera.y+=
+        (player.y-camera.y)*
+        Math.min(
+            1,
+            dt*6
+        );
+
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+function drawBackground(){
+
+    ctx.fillStyle="#88ce68";
+
+    ctx.fillRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    /*
+       Simple grass texture
+    */
+
+    const grid=50;
+
+    const ox=
+        -(camera.x%grid);
+
+    const oy=
+        -(camera.y%grid);
+
+
+    ctx.fillStyle=
+        "rgba(45,100,35,.10)";
+
+
+    for(
+        let x=ox-50;
+        x<W+50;
+        x+=grid
+    ){
+
+        for(
+            let y=oy-50;
+            y<H+50;
+            y+=grid
+        ){
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                1.5,
+                0,
+                Math.PI*2
+            );
+
+            ctx.fill();
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   WORLD BORDER
+========================================================= */
+
+function drawWorld(){
+
+    ctx.strokeStyle=
+        "rgba(35,90,35,.35)";
+
+    ctx.lineWidth=14;
+
+    ctx.strokeRect(
+        0,
+        0,
+        WORLD,
+        WORLD
+    );
+
+}
+
+
+/* =========================================================
+   DRAW FOOD
+========================================================= */
+
+function drawFood(){
+
+    for(const food of foods){
+
+        ctx.save();
+
+        ctx.shadowBlur=12;
+        ctx.shadowColor=food.color;
+
+        ctx.fillStyle=
+            food.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            food.x,
+            food.y,
+            food.radius,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        ctx.restore();
+
+    }
+
+}
+
+
+/* =========================================================
+   DRAW COINS
+========================================================= */
+
+function drawCoins(){
+
+    for(const coin of groundCoins){
+
+        coin.spin+=.05;
+
+
+        ctx.save();
+
+        ctx.translate(
+            coin.x,
+            coin.y
+        );
+
+
+        const scale=
+            .65+
+            Math.abs(
+                Math.cos(coin.spin)
+            )*.35;
+
+
+        ctx.scale(
+            scale,
+            1
+        );
+
+
+        ctx.shadowBlur=15;
+        ctx.shadowColor="#ffd43b";
+
+        ctx.fillStyle="#ffd43b";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            0,
+            0,
+            coin.radius,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+
+        ctx.shadowBlur=0;
+
+        ctx.fillStyle="#9c7600";
+
+        ctx.font=
+            "bold 14px Arial";
+
+        ctx.textAlign="center";
+        ctx.textBaseline="middle";
+
+        ctx.fillText(
+            "★",
+            0,
+            1
+        );
+
+
+        ctx.restore();
+
+    }
+
+}
+
+
+/* =========================================================
+   DRAW WORM
+========================================================= */
+
+function drawWorm(worm){
+
+    /*
+       BODY
+    */
+
+    for(
+        let i=worm.segments.length-1;
+        i>=0;
+        i--
+    ){
+
+        const s=
+            worm.segments[i];
+
+
+        const radius=
+            worm.radius*
+            (
+                1-
+                (i/worm.segments.length)*.12
+            );
+
+
+        ctx.save();
+
+        ctx.fillStyle=
+            worm.color;
+
+        ctx.shadowBlur=
+            i===0?15:4;
+
+        ctx.shadowColor=
+            worm.color;
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            s.x,
+            s.y,
+            radius,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+
+        ctx.restore();
+
+    }
+
+
+    /*
+       HEAD FACE
+    */
+
+    const head=
+        worm.segments[0];
+
+
+    ctx.save();
+
+    ctx.font="20px Arial";
+
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+
+    ctx.fillText(
+        worm.face,
+        head.x,
+        head.y
+    );
+
+    ctx.restore();
+
+
+    /*
+       NAME
+    */
+
+    ctx.font=
+        "bold 11px Arial";
+
+    ctx.textAlign="center";
+
+    ctx.fillStyle=
+        "rgba(255,255,255,.9)";
+
+    ctx.fillText(
+        worm.name,
+        worm.x,
+        worm.y-28
+    );
+
+}
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function render(){
+
+    /*
+       IMPORTANT:
+       Clear screen first
+    */
+
+    ctx.clearRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    drawBackground();
+
+
+    /*
+       Camera transform
+    */
+
+    ctx.save();
+
+    ctx.translate(
+        W/2-camera.x,
+        H/2-camera.y
+    );
+
+
+    /*
+       WORLD BORDER
+    */
+
+    drawWorld();
+
+
+    /*
+       OBJECTS
+    */
+
+    drawFood();
+
+    drawCoins();
+
+
+    /*
+       BOTS
+    */
+
+    for(const bot of bots){
+
+        drawWorm(bot);
+
+    }
+
+
+    /*
+       PLAYER LAST
+       so it stays visible
+    */
+
+    if(player){
+
+        drawWorm(player);
+
+    }
+
+
+    ctx.restore();
+
+}
+
+
+/* =========================================================
+   HUD
+========================================================= */
+
+function updateHUD(){
+
+    if(!player)
+        return;
+
+
+    document
+        .getElementById("score")
+        .textContent=score;
+
+
+    document
+        .getElementById("length")
+        .textContent=
+            player.segments.length;
+
+
+    document
+        .getElementById("coins")
+        .textContent=coins;
+
+
+    document
+        .getElementById("boostFill")
+        .style.width=
+            player.boostEnergy+"%";
+
+}
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+function saveCoins(){
+
+    localStorage.setItem(
+        "rishiCoins",
+        coins
+    );
+
+}
+
+
+/* =========================================================
+   GAME OVER
+========================================================= */
+
+function gameOver(){
+
+    if(!running)
+        return;
+
+
+    running=false;
+
+
+    const earned=
+        Math.max(
+            2,
+            Math.floor(score/50)
+        );
+
+
+    coins+=earned;
+
+    saveCoins();
+
+
+    if(score>best){
+
+        best=score;
+
+        localStorage.setItem(
+            "rishiBest",
+            best
+        );
+
+    }
+
+
+    document
+        .getElementById("finalScore")
+        .textContent=score;
+
+
+    document
+        .getElementById("bestScore")
+        .textContent=best;
+
+
+    document
+        .getElementById("earnedCoins")
+        .textContent=earned;
+
+
+    document
+        .getElementById("hud")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("gameOver")
+        .classList.remove("hidden");
+
+
+    updateMenus();
+
+}
+
+
+/* =========================================================
+   SHOP
+========================================================= */
+
+function openShop(){
+
+    running=false;
+
+
+    document
+        .getElementById("startScreen")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("gameOver")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("shopScreen")
+        .classList.remove("hidden");
+
+
+    showShop("snake");
+
+}
+
+
+function closeShop(){
+
+    document
+        .getElementById("shopScreen")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("startScreen")
+        .classList.remove("hidden");
+
+
+    updateMenus();
+
+}
+
+
+function showShop(type){
+
+    document
+        .getElementById("snakeTab")
+        .classList.toggle(
+            "active",
+            type==="snake"
+        );
+
+
+    document
+        .getElementById("faceTab")
+        .classList.toggle(
+            "active",
+            type==="face"
+        );
+
+
+    const grid=
+        document.getElementById("shopGrid");
+
+
+    grid.innerHTML="";
+
+
+    if(type==="snake"){
+
+        for(
+            const [id,item]
+            of Object.entries(snakes)
+        ){
+
+            const owned=
+                ownedSnakes.includes(id);
+
+
+            const div=
+                document.createElement("div");
+
+
+            div.className=
+                "shopItem "+
+                (
+                    selectedSnake===id?
+                    "selected":
+                    ""
+                );
+
+
+            div.innerHTML=`
+
+                <div
+                    class="snakePreview"
+                    style="
+                        background:${item.color};
+                    ">
+                </div>
+
+                <div class="itemName">
+                    ${item.name}
+                </div>
+
+                <div class="itemPrice">
+                    ${
+                        owned?
+                        "✓ OWNED":
+                        "🪙 "+item.price
+                    }
+                </div>
+
+            `;
+
+
+            div.onclick=()=>{
+
+                if(owned){
+
+                    selectedSnake=id;
+
+                    localStorage.setItem(
+                        "rishiSnake",
+                        id
+                    );
+
+                    showShop("snake");
+
+                    return;
+
+                }
+
+
+                if(coins>=item.price){
+
+                    coins-=item.price;
+
+                    ownedSnakes.push(id);
+
+                    selectedSnake=id;
+
+
+                    localStorage.setItem(
+                        "rishiOwnedSnakes",
+                        JSON.stringify(
+                            ownedSnakes
+                        )
+                    );
+
+
+                    localStorage.setItem(
+                        "rishiSnake",
+                        id
+                    );
+
+
+                    saveCoins();
+
+                    showShop("snake");
+
+                }else{
+
+                    alert(
+                        "You need more coins 🪙"
+                    );
+
+                }
+
+            };
+
+
+            grid.appendChild(div);
+
+        }
+
+    }else{
+
+        for(
+            const [id,item]
+            of Object.entries(faces)
+        ){
+
+            const owned=
+                ownedFaces.includes(id);
+
+
+            const div=
+                document.createElement("div");
+
+
+            div.className=
+                "shopItem "+
+                (
+                    selectedFace===id?
+                    "selected":
+                    ""
+                );
+
+
+            div.innerHTML=`
+
+                <div class="facePreview">
+                    ${item.icon}
+                </div>
+
+                <div class="itemName">
+                    ${item.name}
+                </div>
+
+                <div class="itemPrice">
+                    ${
+                        owned?
+                        "✓ OWNED":
+                        "🪙 "+item.price
+                    }
+                </div>
+
+            `;
+
+
+            div.onclick=()=>{
+
+                if(owned){
+
+                    selectedFace=id;
+
+                    localStorage.setItem(
+                        "rishiFace",
+                        id
+                    );
+
+                    showShop("face");
+
+                    return;
+
+                }
+
+
+                if(coins>=item.price){
+
+                    coins-=item.price;
+
+                    ownedFaces.push(id);
+
+                    selectedFace=id;
+
+
+                    localStorage.setItem(
+                        "rishiOwnedFaces",
+                        JSON.stringify(
+                            ownedFaces
+                        )
+                    );
+
+
+                    localStorage.setItem(
+                        "rishiFace",
+                        id
+                    );
+
+
+                    saveCoins();
+
+                    showShop("face");
+
+                }else{
+
+                    alert(
+                        "You need more coins 🪙"
+                    );
+
+                }
+
+            };
+
+
+            grid.appendChild(div);
+
+        }
+
+    }
+
+
+    updateMenus();
+
+}
+
+
+/* =========================================================
+   MENU UPDATE
+========================================================= */
+
+function updateMenus(){
+
+    document
+        .getElementById("menuCoins")
+        .textContent=coins;
+
+
+    document
+        .getElementById("shopCoins")
+        .textContent=coins;
+
+}
+
+
+/* =========================================================
+   MAIN LOOP
+========================================================= */
+
+function gameLoop(time){
+
+    if(!running)
+        return;
+
+
+    const dt=
+        Math.min(
+            (time-lastTime)/1000,
+            .033
+        );
+
+
+    lastTime=time;
+
+
+    updatePlayer(dt);
+
+
+    for(const bot of bots){
+
+        updateBot(
+            bot,
+            dt
+        );
+
+    }
+
+
+    eatFood(player);
+
+
+    for(const bot of bots){
+
+        eatFood(bot);
+
+    }
+
+
+    collectCoins();
+
+    collisions();
+
+    if(!running)
+        return;
+
+
+    updateCamera(dt);
+
+    updateHUD();
+
+    render();
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+
+/* =========================================================
+   INITIAL MENU
+========================================================= */
+
+updateMenus();
+
+</script>
+
+</body>
+</html>
+```
