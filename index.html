@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 
 <title>Rishi Zone IO</title>
 
@@ -15,19 +15,25 @@
     box-sizing:border-box;
     user-select:none;
     -webkit-user-select:none;
-    touch-action:none;
+    -webkit-tap-highlight-color:transparent;
 }
 
 html,body{
     width:100%;
     height:100%;
     overflow:hidden;
+    background:#76b852;
     font-family:Arial,Helvetica,sans-serif;
-    background:#82c85d;
+}
+
+body{
+    position:fixed;
+    inset:0;
 }
 
 canvas{
-    position:fixed;
+    display:block;
+    position:absolute;
     inset:0;
     width:100%;
     height:100%;
@@ -38,107 +44,110 @@ canvas{
 #loading{
     position:fixed;
     inset:0;
-    z-index:9999;
-    background:#111911;
+    z-index:1000;
+    background:#101810;
+    color:white;
     display:flex;
     align-items:center;
     justify-content:center;
-    color:white;
-}
-
-.loadBox{
-    width:min(380px,85%);
     text-align:center;
 }
 
-.loadLogo{
-    font-size:42px;
-    font-weight:1000;
+.loadingBox{
+    width:320px;
+    max-width:85%;
 }
 
-.loadLogo span{
-    color:#00e5a8;
+.loadingTitle{
+    font-size:38px;
+    font-weight:900;
 }
 
-.loadText{
-    color:#9ca89c;
+.loadingTitle span{
+    color:#20e28b;
+}
+
+.loadingSub{
+    color:#9ba79c;
     margin-top:8px;
+    font-size:14px;
 }
 
-.loadBar{
-    height:9px;
-    background:#2b382b;
-    border-radius:20px;
+.loadingBar{
+    width:100%;
+    height:8px;
     margin-top:25px;
+    background:#293529;
+    border-radius:20px;
     overflow:hidden;
 }
 
-#loadFill{
-    height:100%;
+#loadingProgress{
     width:0%;
-    background:#00e5a8;
+    height:100%;
+    background:#20e28b;
+    border-radius:20px;
 }
 
 /* ================= HUD ================= */
 
 #hud{
     position:fixed;
-    top:12px;
     left:12px;
-    right:12px;
-    z-index:20;
-
-    display:flex;
-    justify-content:space-between;
-
+    top:12px;
+    z-index:50;
+    display:none;
     pointer-events:none;
 }
 
-.hudBox{
-    background:rgba(20,30,20,.82);
-    color:white;
-    border:1px solid rgba(255,255,255,.15);
+.hud{
+    min-width:150px;
+    padding:10px 13px;
     border-radius:14px;
-    padding:9px 12px;
+    background:rgba(20,28,20,.82);
+    color:white;
     backdrop-filter:blur(8px);
-    box-shadow:0 5px 20px rgba(0,0,0,.18);
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
 }
 
-.logo{
-    font-weight:1000;
+.gameLogo{
     font-size:18px;
+    font-weight:900;
 }
 
-.logo span{
-    color:#00e5a8;
+.gameLogo span{
+    color:#20e28b;
 }
 
-.stats{
+.hudLine{
     font-size:12px;
     margin-top:4px;
+    color:#d4ddd4;
 }
 
-.coin{
+.coinText{
     color:#ffd43b;
     font-weight:bold;
 }
 
-.boostText{
+.boostLabel{
+    margin-top:7px;
     font-size:10px;
+    color:#ddd;
 }
 
 .boostBar{
     width:120px;
     height:7px;
-    background:#3b4437;
-    border-radius:10px;
-    margin-top:5px;
+    background:#374037;
+    border-radius:20px;
     overflow:hidden;
+    margin-top:3px;
 }
 
 #boostFill{
-    height:100%;
     width:100%;
+    height:100%;
     background:#ffd43b;
 }
 
@@ -147,27 +156,23 @@ canvas{
 #leaderboard{
     position:fixed;
     right:12px;
-    top:92px;
-    z-index:20;
-
+    top:12px;
+    z-index:50;
+    display:none;
     width:145px;
-
-    background:rgba(20,30,20,.76);
-    color:white;
-
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:14px;
-
     padding:10px;
-
+    border-radius:14px;
+    background:rgba(20,28,20,.78);
+    color:white;
+    backdrop-filter:blur(8px);
     pointer-events:none;
 }
 
 .lbTitle{
+    color:#ffd43b;
     font-size:12px;
     font-weight:bold;
-    margin-bottom:7px;
-    color:#ffd43b;
+    margin-bottom:5px;
 }
 
 .lbRow{
@@ -175,11 +180,10 @@ canvas{
     justify-content:space-between;
     font-size:10px;
     padding:3px 0;
-    color:#dce5dc;
 }
 
-.lbMe{
-    color:#00e5a8;
+.you{
+    color:#20e28b;
     font-weight:bold;
 }
 
@@ -188,21 +192,15 @@ canvas{
 #minimap{
     position:fixed;
     left:12px;
-    bottom:18px;
-    z-index:20;
-
-    width:135px;
-    height:135px;
-
-    border-radius:15px;
-
-    background:rgba(20,30,20,.75);
-
-    border:2px solid rgba(255,255,255,.2);
-
+    bottom:15px;
+    width:120px;
+    height:120px;
+    z-index:50;
+    display:none;
+    border-radius:14px;
     overflow:hidden;
-
-    pointer-events:none;
+    background:rgba(20,28,20,.8);
+    border:2px solid rgba(255,255,255,.2);
 }
 
 #miniCanvas{
@@ -210,34 +208,209 @@ canvas{
     height:100%;
 }
 
-/* ================= CONTROLS ================= */
+/* ================= START SCREEN ================= */
 
-#controls{
+.screen{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(10,15,10,.82);
+    backdrop-filter:blur(7px);
+}
+
+.panel{
+    width:380px;
+    max-width:92%;
+    background:#172017;
+    color:white;
+    padding:25px;
+    border-radius:23px;
+    text-align:center;
+    box-shadow:0 20px 70px rgba(0,0,0,.45);
+}
+
+.panelTitle{
+    font-size:40px;
+    font-weight:900;
+}
+
+.panelTitle span{
+    color:#20e28b;
+}
+
+.subtitle{
+    color:#9eaa9e;
+    font-size:13px;
+    margin-top:5px;
+}
+
+input{
+    width:100%;
+    margin-top:18px;
+    padding:13px;
+    border-radius:11px;
+    border:1px solid #394639;
+    background:#0c130d;
+    color:white;
+    outline:none;
+    text-align:center;
+    font-size:16px;
+}
+
+.button{
+    width:100%;
+    border:0;
+    border-radius:11px;
+    padding:13px;
+    margin-top:10px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.playButton{
+    background:#20e28b;
+    color:#06140d;
+}
+
+.shopButton{
+    background:#293629;
+    color:white;
+}
+
+.menuCoins{
+    color:#ffd43b;
+    margin-top:13px;
+    font-weight:bold;
+}
+
+/* ================= SHOP ================= */
+
+#shop{
+    display:none;
+}
+
+.shopTitle{
+    font-size:32px;
+    font-weight:900;
+}
+
+.shopTabs{
+    display:flex;
+    gap:7px;
+    margin-top:15px;
+}
+
+.shopTab{
+    flex:1;
+    padding:9px;
+    background:#293629;
+    border-radius:9px;
+    color:#b7c0b7;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.shopTab.active{
+    background:#20e28b;
+    color:#06140d;
+}
+
+.shopGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:13px;
+}
+
+.shopItem{
+    background:#0d150e;
+    border:1px solid #354235;
+    border-radius:12px;
+    padding:9px 3px;
+    cursor:pointer;
+}
+
+.shopItem.selected{
+    border-color:#20e28b;
+}
+
+.skin{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    margin:auto;
+}
+
+.face{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#344034;
+    font-size:23px;
+}
+
+.itemName{
+    margin-top:5px;
+    font-size:10px;
+}
+
+.itemPrice{
+    margin-top:3px;
+    font-size:9px;
+    color:#ffd43b;
+}
+
+/* ================= GAME OVER ================= */
+
+#gameOver{
+    display:none;
+}
+
+.finalScore{
+    font-size:52px;
+    font-weight:900;
+    color:#20e28b;
+    margin-top:10px;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* ================= MOBILE CONTROLS ================= */
+
+#mobileControls{
     display:none;
     position:fixed;
     inset:0;
-    z-index:30;
+    z-index:100;
     pointer-events:none;
 }
 
 #boostButton{
     position:absolute;
-    left:20px;
-    bottom:175px;
+    left:22px;
+    bottom:105px;
 
     width:82px;
     height:82px;
 
     border-radius:50%;
-
     border:2px solid #ffd43b;
 
-    background:rgba(80,65,0,.45);
+    background:rgba(40,35,5,.55);
 
     color:#ffd43b;
-
     font-size:12px;
-    font-weight:1000;
+    font-weight:900;
 
     pointer-events:auto;
 }
@@ -245,7 +418,7 @@ canvas{
 #joystick{
     position:absolute;
     right:20px;
-    bottom:25px;
+    bottom:20px;
 
     width:145px;
     height:145px;
@@ -253,233 +426,65 @@ canvas{
     border-radius:50%;
 
     background:rgba(255,255,255,.12);
-
     border:2px solid rgba(255,255,255,.25);
 
     pointer-events:auto;
 }
 
-#stick{
+#joystickStick{
     position:absolute;
 
-    left:42px;
-    top:42px;
+    left:43px;
+    top:43px;
 
-    width:57px;
-    height:57px;
-
-    border-radius:50%;
-
-    background:rgba(255,255,255,.4);
-
-    border:2px solid rgba(255,255,255,.6);
-}
-
-/* ================= MENUS ================= */
-
-.screen{
-    position:fixed;
-    inset:0;
-    z-index:200;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    background:rgba(8,13,8,.82);
-
-    backdrop-filter:blur(9px);
-}
-
-.panel{
-    width:min(450px,92%);
-    max-height:90vh;
-
-    overflow:auto;
-
-    background:#172117;
-
-    color:white;
-
-    border-radius:25px;
-
-    padding:26px;
-
-    text-align:center;
-
-    box-shadow:0 25px 80px rgba(0,0,0,.5);
-}
-
-.panel h1{
-    font-size:40px;
-    font-weight:1000;
-}
-
-.panel h1 span{
-    color:#00e5a8;
-}
-
-.sub{
-    color:#9eaa9f;
-    font-size:13px;
-    margin-top:7px;
-}
-
-input{
-    width:100%;
-    padding:14px;
-
-    margin-top:18px;
-
-    border-radius:12px;
-    border:1px solid #394839;
-
-    outline:none;
-
-    background:#0d150e;
-
-    color:white;
-
-    text-align:center;
-
-    font-size:16px;
-}
-
-.btn{
-    width:100%;
-
-    border:0;
-
-    border-radius:12px;
-
-    padding:14px;
-
-    margin-top:10px;
-
-    font-size:15px;
-    font-weight:900;
-}
-
-.play{
-    background:#00e5a8;
-    color:#03140e;
-}
-
-.dark{
-    background:#29372a;
-    color:white;
-}
-
-.menuCoins{
-    margin-top:14px;
-    color:#ffd43b;
-    font-weight:bold;
-}
-
-/* ================= SHOP ================= */
-
-.tabs{
-    display:flex;
-    gap:8px;
-    margin-top:18px;
-}
-
-.tab{
-    flex:1;
-    padding:10px;
-    border-radius:10px;
-    background:#29372a;
-    color:#adb8ae;
-    font-weight:bold;
-}
-
-.tab.active{
-    background:#00e5a8;
-    color:#03140e;
-}
-
-.shopGrid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:9px;
-    margin-top:14px;
-}
-
-.shopItem{
-    background:#0d150e;
-    border:1px solid #344334;
-    border-radius:14px;
-    padding:10px 4px;
-}
-
-.shopItem.selected{
-    border-color:#00e5a8;
-}
-
-.skinPreview{
-    width:48px;
-    height:48px;
-    margin:auto;
-    border-radius:50%;
-}
-
-.facePreview{
-    width:48px;
-    height:48px;
-    margin:auto;
+    width:55px;
+    height:55px;
 
     border-radius:50%;
 
-    background:#354735;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:25px;
+    background:rgba(255,255,255,.38);
+    border:2px solid rgba(255,255,255,.65);
 }
 
-.itemName{
-    font-size:11px;
-    margin-top:6px;
-}
-
-.itemPrice{
-    font-size:10px;
-    margin-top:4px;
-    color:#ffd43b;
-}
-
-/* ================= UTILITY ================= */
-
-.hidden{
-    display:none!important;
-}
+/* ================= MOBILE ================= */
 
 @media(max-width:700px){
 
-    #controls{
+    #mobileControls{
         display:block;
     }
 
     #leaderboard{
-        width:125px;
-        top:87px;
+        top:10px;
         right:8px;
+        width:120px;
+    }
+
+    #hud{
+        left:8px;
+        top:8px;
+    }
+
+    .hud{
+        min-width:135px;
+    }
+
+    .gameLogo{
+        font-size:15px;
     }
 
     #minimap{
-        width:105px;
-        height:105px;
+        width:92px;
+        height:92px;
         left:8px;
-        bottom:15px;
+        bottom:12px;
     }
 
-    .boostBar{
-        width:85px;
+    .panel{
+        padding:21px;
     }
 
-    .panel h1{
+    .panelTitle{
         font-size:34px;
     }
 }
@@ -492,22 +497,22 @@ input{
 
 <div id="loading">
 
-    <div class="loadBox">
+    <div class="loadingBox">
 
-        <div class="loadLogo">
+        <div class="loadingTitle">
             RISHI <span>ZONE</span>
         </div>
 
-        <div class="loadText">
-            Preparing your arena...
+        <div class="loadingSub">
+            Loading arena...
         </div>
 
-        <div class="loadBar">
-            <div id="loadFill"></div>
+        <div class="loadingBar">
+            <div id="loadingProgress"></div>
         </div>
 
-        <div id="loadPercent"
-             style="margin-top:7px;font-size:12px;color:#9ba69b">
+        <div id="loadingNumber"
+             style="margin-top:7px;font-size:12px;color:#8f9b90">
             0%
         </div>
 
@@ -516,37 +521,36 @@ input{
 </div>
 
 
-<canvas id="game"></canvas>
+<!-- GAME -->
+
+<canvas id="gameCanvas"></canvas>
 
 
 <!-- HUD -->
 
-<div id="hud" class="hidden">
+<div id="hud">
 
-    <div class="hudBox">
+    <div class="hud">
 
-        <div class="logo">
+        <div class="gameLogo">
             RISHI <span>ZONE IO</span>
         </div>
 
-        <div class="stats">
+        <div class="hudLine">
             Score:
             <b id="score">0</b>
-            &nbsp;|&nbsp;
-            Length:
-            <b id="length">15</b>
         </div>
 
-        <div class="coin">
+        <div class="hudLine">
+            Length:
+            <b id="length">12</b>
+        </div>
+
+        <div class="hudLine coinText">
             🪙 <span id="coins">0</span>
         </div>
 
-    </div>
-
-
-    <div class="hudBox">
-
-        <div class="boostText">
+        <div class="boostLabel">
             ⚡ BOOST
         </div>
 
@@ -561,24 +565,24 @@ input{
 
 <!-- LEADERBOARD -->
 
-<div id="leaderboard" class="hidden">
+<div id="leaderboard">
 
     <div class="lbTitle">
         🏆 LEADERBOARD
     </div>
 
-    <div id="lbList"></div>
+    <div id="leaderboardList"></div>
 
 </div>
 
 
 <!-- MINIMAP -->
 
-<div id="minimap" class="hidden">
+<div id="minimap">
 
     <canvas id="miniCanvas"
-            width="135"
-            height="135">
+            width="120"
+            height="120">
     </canvas>
 
 </div>
@@ -586,53 +590,53 @@ input{
 
 <!-- MOBILE CONTROLS -->
 
-<div id="controls">
+<div id="mobileControls">
 
     <button id="boostButton">
-        ⚡<br>
-        BOOST
+        ⚡<br>BOOST
     </button>
 
     <div id="joystick">
 
-        <div id="stick"></div>
+        <div id="joystickStick"></div>
 
     </div>
 
 </div>
 
 
-<!-- START SCREEN -->
+<!-- START -->
 
 <div id="startScreen"
-     class="screen hidden">
+     class="screen">
 
     <div class="panel">
 
-        <h1>
+        <div class="panelTitle">
             RISHI <span>ZONE</span>
-        </h1>
-
-        <div class="sub">
-            Eat • Grow • Collect • Survive
         </div>
 
-        <input id="nameInput"
+        <div class="subtitle">
+            Eat food • Grow bigger • Collect coins
+        </div>
+
+        <input id="playerName"
                maxlength="14"
-               value="Rishi">
+               value="Rishi"
+               placeholder="Enter your name">
 
         <div class="menuCoins">
             🪙 <span id="menuCoins">0</span>
         </div>
 
-        <button class="btn play"
+        <button class="button playButton"
                 onclick="startGame()">
-            ▶ PLAY NOW
+            ▶ PLAY
         </button>
 
-        <button class="btn dark"
+        <button class="button shopButton"
                 onclick="openShop()">
-            🐍 SNAKE & FACE SHOP
+            🐍 SNAKE & FACE
         </button>
 
     </div>
@@ -642,30 +646,30 @@ input{
 
 <!-- SHOP -->
 
-<div id="shopScreen"
-     class="screen hidden">
+<div id="shop"
+     class="screen">
 
     <div class="panel">
 
-        <h1>
-            <span>SHOP</span>
-        </h1>
+        <div class="shopTitle">
+            RISHI <span style="color:#20e28b">SHOP</span>
+        </div>
 
         <div class="menuCoins">
             🪙 <span id="shopCoins">0</span>
         </div>
 
-        <div class="tabs">
+        <div class="shopTabs">
 
             <div id="snakeTab"
-                 class="tab active"
-                 onclick="showShop('snake')">
+                 class="shopTab active"
+                 onclick="showSnakeShop()">
                 🐍 SNAKES
             </div>
 
             <div id="faceTab"
-                 class="tab"
-                 onclick="showShop('face')">
+                 class="shopTab"
+                 onclick="showFaceShop()">
                 😀 FACES
             </div>
 
@@ -675,7 +679,7 @@ input{
              class="shopGrid">
         </div>
 
-        <button class="btn dark"
+        <button class="button shopButton"
                 onclick="closeShop()">
             ← BACK
         </button>
@@ -688,25 +692,21 @@ input{
 <!-- GAME OVER -->
 
 <div id="gameOver"
-     class="screen hidden">
+     class="screen">
 
     <div class="panel">
 
-        <h1>
+        <div class="panelTitle">
             GAME <span>OVER</span>
-        </h1>
+        </div>
 
-        <div style="
-            font-size:48px;
-            font-weight:1000;
-            color:#00e5a8;
-            margin-top:15px"
-            id="finalScore">
+        <div class="finalScore"
+             id="finalScore">
             0
         </div>
 
         <div>
-            Best:
+            Best Score:
             <b id="bestScore">0</b>
         </div>
 
@@ -714,12 +714,12 @@ input{
             🪙 +<span id="earnedCoins">0</span>
         </div>
 
-        <button class="btn play"
+        <button class="button playButton"
                 onclick="startGame()">
             🔄 PLAY AGAIN
         </button>
 
-        <button class="btn dark"
+        <button class="button shopButton"
                 onclick="openShop()">
             🛒 SHOP
         </button>
@@ -735,136 +735,145 @@ input{
    CANVAS
 ========================================================= */
 
-const canvas=
-    document.getElementById("game");
+const canvas =
+    document.getElementById("gameCanvas");
 
-const ctx=
+const ctx =
     canvas.getContext("2d");
 
+const miniCanvas =
+    document.getElementById("miniCanvas");
 
-let W=innerWidth;
-let H=innerHeight;
+const miniCtx =
+    miniCanvas.getContext("2d");
 
 
-function resize(){
+let screenW = innerWidth;
+let screenH = innerHeight;
 
-    W=innerWidth;
-    H=innerHeight;
 
-    const dpr=
+function resizeCanvas(){
+
+    screenW = innerWidth;
+    screenH = innerHeight;
+
+    const dpr =
         Math.min(
-            devicePixelRatio||1,
+            window.devicePixelRatio || 1,
             2
         );
 
-    canvas.width=
-        W*dpr;
+    canvas.width =
+        screenW * dpr;
 
-    canvas.height=
-        H*dpr;
+    canvas.height =
+        screenH * dpr;
 
-    canvas.style.width=
-        W+"px";
+    canvas.style.width =
+        screenW + "px";
 
-    canvas.style.height=
-        H+"px";
+    canvas.style.height =
+        screenH + "px";
 
     ctx.setTransform(
-        dpr,0,0,dpr,0,0
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
     );
-
 }
 
-addEventListener(
+resizeCanvas();
+
+window.addEventListener(
     "resize",
-    resize
+    resizeCanvas
 );
 
-resize();
-
 
 /* =========================================================
-   GAME SETTINGS
+   GAME VARIABLES
 ========================================================= */
 
-const WORLD=3200;
+const WORLD_SIZE = 2600;
 
-let running=false;
+let player;
+let bots = [];
+let food = [];
+let worldCoins = [];
+let particles = [];
 
-let player=null;
+let score = 0;
+let playing = false;
 
-let bots=[];
+let playerName = "Rishi";
 
-let foods=[];
-
-let coinsWorld=[];
-
-let particles=[];
-
-let score=0;
-
-let coins=
-    Number(
-        localStorage.getItem(
-            "rishiCoins"
-        )||0
-    );
-
-let best=
-    Number(
-        localStorage.getItem(
-            "rishiBest"
-        )||0
-    );
-
-
-let playerName="Rishi";
-
-
-let camera={
-    x:WORLD/2,
-    y:WORLD/2
+let camera = {
+    x: WORLD_SIZE / 2,
+    y: WORLD_SIZE / 2
 };
 
+let boostPressed = false;
+
+let mouseX = screenW / 2;
+let mouseY = screenH / 2;
+
+let joystickActive = false;
+let joystickX = 0;
+let joystickY = 0;
+
 
 /* =========================================================
-   SKINS
+   STORAGE
 ========================================================= */
 
-const snakes={
+let coins =
+    Number(
+        localStorage.getItem("rishiCoins") || 0
+    );
+
+let bestScore =
+    Number(
+        localStorage.getItem("rishiBest") || 0
+    );
+
+
+const snakeSkins = {
 
     green:{
         name:"Green",
-        color:"#19d77e",
+        color:"#19d879",
         price:0
     },
 
     red:{
         name:"Fire",
-        color:"#ff4d4d",
+        color:"#ff4c4c",
         price:100
     },
 
     blue:{
         name:"Ocean",
-        color:"#299cff",
+        color:"#319cff",
         price:150
     },
 
     purple:{
         name:"Purple",
-        color:"#a45cff",
+        color:"#a55cff",
         price:250
     },
 
     pink:{
         name:"Pink",
-        color:"#ff58b8",
+        color:"#ff5cad",
         price:350
     },
 
     gold:{
-        name:"Golden",
+        name:"Gold",
         color:"#ffd43b",
         price:500
     }
@@ -872,7 +881,7 @@ const snakes={
 };
 
 
-const faces={
+const faceSkins = {
 
     normal:{
         name:"Normal",
@@ -913,268 +922,42 @@ const faces={
 };
 
 
-let selectedSnake=
+let selectedSnake =
     localStorage.getItem(
-        "rishiSnake"
-    )||"green";
+        "rishiSelectedSnake"
+    ) || "green";
 
 
-let selectedFace=
+let selectedFace =
     localStorage.getItem(
-        "rishiFace"
-    )||"normal";
+        "rishiSelectedFace"
+    ) || "normal";
 
 
-let ownedSnakes=
+let ownedSnakes =
     JSON.parse(
         localStorage.getItem(
             "rishiOwnedSnakes"
-        )||'["green"]'
+        ) || '["green"]'
     );
 
 
-let ownedFaces=
+let ownedFaces =
     JSON.parse(
         localStorage.getItem(
             "rishiOwnedFaces"
-        )||'["normal"]'
+        ) || '["normal"]'
     );
-
-
-/* =========================================================
-   INPUT
-========================================================= */
-
-let mouseX=W/2;
-let mouseY=H/2;
-
-let boost=false;
-
-let joyX=0;
-let joyY=0;
-let joyActive=false;
-
-
-addEventListener(
-    "mousemove",
-    e=>{
-
-        mouseX=e.clientX;
-        mouseY=e.clientY;
-
-    }
-);
-
-
-addEventListener(
-    "mousedown",
-    ()=>{
-
-        if(running)
-            boost=true;
-
-    }
-);
-
-
-addEventListener(
-    "mouseup",
-    ()=>{
-
-        boost=false;
-
-    }
-);
-
-
-addEventListener(
-    "keydown",
-    e=>{
-
-        if(e.code==="Space"){
-
-            e.preventDefault();
-
-            boost=true;
-
-        }
-
-    }
-);
-
-
-addEventListener(
-    "keyup",
-    e=>{
-
-        if(e.code==="Space")
-            boost=false;
-
-    }
-);
-
-
-/* =========================================================
-   MOBILE JOYSTICK
-========================================================= */
-
-const joystick=
-    document.getElementById(
-        "joystick"
-    );
-
-const stick=
-    document.getElementById(
-        "stick"
-    );
-
-
-function joystickMove(x,y){
-
-    const rect=
-        joystick.getBoundingClientRect();
-
-    let dx=
-        x-
-        (
-            rect.left+
-            rect.width/2
-        );
-
-    let dy=
-        y-
-        (
-            rect.top+
-            rect.height/2
-        );
-
-
-    const max=42;
-
-    const d=
-        Math.hypot(dx,dy);
-
-
-    if(d>max){
-
-        dx=
-            dx/d*max;
-
-        dy=
-            dy/d*max;
-
-    }
-
-
-    joyX=dx/max;
-    joyY=dy/max;
-
-
-    stick.style.transform=
-        `translate(${dx}px,${dy}px)`;
-
-}
-
-
-joystick.addEventListener(
-    "touchstart",
-    e=>{
-
-        e.preventDefault();
-
-        joyActive=true;
-
-        const t=
-            e.touches[0];
-
-        joystickMove(
-            t.clientX,
-            t.clientY
-        );
-
-    },
-    {passive:false}
-);
-
-
-joystick.addEventListener(
-    "touchmove",
-    e=>{
-
-        e.preventDefault();
-
-        const t=
-            e.touches[0];
-
-        joystickMove(
-            t.clientX,
-            t.clientY
-        );
-
-    },
-    {passive:false}
-);
-
-
-joystick.addEventListener(
-    "touchend",
-    e=>{
-
-        e.preventDefault();
-
-        joyActive=false;
-
-        joyX=0;
-        joyY=0;
-
-        stick.style.transform=
-            "translate(0,0)";
-
-    },
-    {passive:false}
-);
-
-
-const boostButton=
-    document.getElementById(
-        "boostButton"
-    );
-
-
-boostButton.addEventListener(
-    "touchstart",
-    e=>{
-
-        e.preventDefault();
-
-        boost=true;
-
-    },
-    {passive:false}
-);
-
-
-boostButton.addEventListener(
-    "touchend",
-    e=>{
-
-        e.preventDefault();
-
-        boost=false;
-
-    },
-    {passive:false}
-);
 
 
 /* =========================================================
    HELPERS
 ========================================================= */
 
-function rand(a,b){
+function random(min,max){
 
-    return Math.random()*
-        (b-a)+a;
+    return Math.random() *
+        (max-min) + min;
 
 }
 
@@ -1189,46 +972,64 @@ function distance(a,b){
 }
 
 
-function clamp(v,a,b){
+function clamp(value,min,max){
 
     return Math.max(
-        a,
-        Math.min(b,v)
+        min,
+        Math.min(
+            max,
+            value
+        )
+    );
+
+}
+
+
+function saveCoins(){
+
+    localStorage.setItem(
+        "rishiCoins",
+        coins
     );
 
 }
 
 
 /* =========================================================
-   FOOD
+   CREATE FOOD
 ========================================================= */
 
-function newFood(){
+function createFood(){
 
     return {
 
-        x:rand(80,WORLD-80),
-        y:rand(80,WORLD-80),
+        x:random(
+            40,
+            WORLD_SIZE-40
+        ),
 
-        radius:rand(5,9),
+        y:random(
+            40,
+            WORLD_SIZE-40
+        ),
+
+        radius:random(
+            5,
+            8
+        ),
 
         color:[
-            "#ff5c5c",
+            "#ff5959",
             "#ffd43b",
-            "#4da6ff",
-            "#ff6fca",
-            "#65d85a",
-            "#b76cff"
+            "#54a8ff",
+            "#ff66c4",
+            "#66d65b",
+            "#b967ff"
         ][
             Math.floor(
-                Math.random()*6
+                random(0,6)
             )
-        ],
-
-        value:
-            Math.floor(
-                rand(5,18)
-            )
+        ]
 
     };
 
@@ -1236,19 +1037,29 @@ function newFood(){
 
 
 /* =========================================================
-   COIN
+   CREATE COIN
 ========================================================= */
 
-function newCoin(){
+function createCoin(){
 
     return {
 
-        x:rand(80,WORLD-80),
-        y:rand(80,WORLD-80),
+        x:random(
+            50,
+            WORLD_SIZE-50
+        ),
+
+        y:random(
+            50,
+            WORLD_SIZE-50
+        ),
 
         radius:12,
 
-        angle:Math.random()*10
+        spin:random(
+            0,
+            Math.PI*2
+        )
 
     };
 
@@ -1256,28 +1067,27 @@ function newCoin(){
 
 
 /* =========================================================
-   WORM
+   CREATE WORM
 ========================================================= */
 
-function newWorm(
+function createWorm(
     x,
     y,
     color,
     bot=false
 ){
 
-    const count=
-        bot?
-        Math.floor(rand(10,22)):
-        15;
+    const segments = [];
 
-
-    const segments=[];
+    const segmentCount =
+        bot
+        ? Math.floor(random(10,18))
+        : 12;
 
 
     for(
         let i=0;
-        i<count;
+        i<segmentCount;
         i++
     ){
 
@@ -1293,54 +1103,115 @@ function newWorm(
 
     return {
 
-        x,
-        y,
+        x:x,
+        y:y,
 
-        angle:
-            rand(
-                0,
-                Math.PI*2
-            ),
+        angle:random(
+            0,
+            Math.PI*2
+        ),
 
-        targetAngle:
-            rand(
-                0,
-                Math.PI*2
-            ),
+        targetAngle:0,
 
-        color,
+        color:color,
 
-        radius:15,
+        radius:16,
 
-        segments,
+        speed:bot?100:145,
 
-        normalSpeed:
-            bot?105:145,
-
-        boostSpeed:
-            bot?145:245,
+        boostSpeed:bot?140:235,
 
         boostEnergy:100,
 
+        segments:segments,
+
         isBot:bot,
 
-        aiTimer:
-            rand(.5,2),
+        aiTimer:random(
+            .5,
+            2
+        ),
 
         name:
-            bot?
-            "BOT "+
-            Math.floor(
-                rand(100,999)
-            ):
-            playerName,
+            bot
+            ? "BOT " +
+              Math.floor(
+                  random(
+                      100,
+                      999
+                  )
+              )
+            : playerName,
 
         face:
-            bot?
-            "🙂":
-            faces[selectedFace].icon
+            bot
+            ? "🙂"
+            : faceSkins[
+                selectedFace
+              ].icon
 
     };
+
+}
+
+
+/* =========================================================
+   UPDATE BODY
+========================================================= */
+
+function updateBody(worm){
+
+    worm.segments[0].x =
+        worm.x;
+
+    worm.segments[0].y =
+        worm.y;
+
+
+    const spacing = 10;
+
+
+    for(
+        let i=1;
+        i<worm.segments.length;
+        i++
+    ){
+
+        const previous =
+            worm.segments[i-1];
+
+        const current =
+            worm.segments[i];
+
+
+        const dx =
+            previous.x -
+            current.x;
+
+        const dy =
+            previous.y -
+            current.y;
+
+        const d =
+            Math.hypot(
+                dx,
+                dy
+            );
+
+
+        if(d > spacing){
+
+            current.x +=
+                dx / d *
+                (d-spacing);
+
+            current.y +=
+                dy / d *
+                (d-spacing);
+
+        }
+
+    }
 
 }
 
@@ -1351,94 +1222,92 @@ function newWorm(
 
 function startGame(){
 
-    playerName=
+    playerName =
         document
         .getElementById(
-            "nameInput"
+            "playerName"
         )
         .value
-        .trim()||"Rishi";
+        .trim() || "Rishi";
 
 
     document
         .getElementById(
             "startScreen"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "gameOver"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "shop"
+        )
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "hud"
         )
-        .classList.remove(
-            "hidden"
-        );
+        .style.display =
+        "block";
 
 
     document
         .getElementById(
             "leaderboard"
         )
-        .classList.remove(
-            "hidden"
-        );
+        .style.display =
+        "block";
 
 
     document
         .getElementById(
             "minimap"
         )
-        .classList.remove(
-            "hidden"
-        );
+        .style.display =
+        "block";
 
 
     score=0;
 
-    foods=[];
-
-    coinsWorld=[];
-
     bots=[];
-
+    food=[];
+    worldCoins=[];
     particles=[];
 
 
-    player=
-        newWorm(
-            WORLD/2,
-            WORLD/2,
-            snakes[selectedSnake].color,
+    player =
+        createWorm(
+            WORLD_SIZE/2,
+            WORLD_SIZE/2,
+            snakeSkins[
+                selectedSnake
+            ].color,
             false
         );
-
-
-    player.face=
-        faces[selectedFace].icon;
 
 
     /* FOOD */
 
     for(
         let i=0;
-        i<350;
+        i<230;
         i++
     ){
 
-        foods.push(
-            newFood()
+        food.push(
+            createFood()
         );
 
     }
@@ -1448,12 +1317,12 @@ function startGame(){
 
     for(
         let i=0;
-        i<65;
+        i<45;
         i++
     ){
 
-        coinsWorld.push(
-            newCoin()
+        worldCoins.push(
+            createCoin()
         );
 
     }
@@ -1463,56 +1332,59 @@ function startGame(){
 
     for(
         let i=0;
-        i<12;
+        i<10;
         i++
     ){
 
-        let x,y;
+        let x;
+        let y;
 
 
         do{
 
-            x=
-                rand(
-                    250,
-                    WORLD-250
-                );
+            x=random(
+                200,
+                WORLD_SIZE-200
+            );
 
-            y=
-                rand(
-                    250,
-                    WORLD-250
-                );
+            y=random(
+                200,
+                WORLD_SIZE-200
+            );
 
         }
         while(
             Math.hypot(
                 x-player.x,
                 y-player.y
-            )<500
+            )<450
         );
 
 
-        const keys=
+        const keys =
             Object.keys(
-                snakes
+                snakeSkins
             );
 
 
-        const skin=
+        const randomSkin =
             keys[
                 Math.floor(
-                    Math.random()*
-                    keys.length
+                    random(
+                        0,
+                        keys.length
+                    )
                 )
             ];
 
 
         bots.push(
-            newWorm(
+            createWorm(
                 x,
                 y,
-                snakes[skin].color,
+                snakeSkins[
+                    randomSkin
+                ].color,
                 true
             )
         );
@@ -1523,123 +1395,68 @@ function startGame(){
     camera.x=player.x;
     camera.y=player.y;
 
+    playing=true;
 
-    running=true;
+    lastTime =
+        performance.now();
 
     requestAnimationFrame(
-        loop
+        gameLoop
     );
 
 }
 
 
 /* =========================================================
-   UPDATE SEGMENTS
-========================================================= */
-
-function updateSegments(worm){
-
-    worm.segments[0].x=
-        worm.x;
-
-    worm.segments[0].y=
-        worm.y;
-
-
-    const spacing=10;
-
-
-    for(
-        let i=1;
-        i<worm.segments.length;
-        i++
-    ){
-
-        const p=
-            worm.segments[i-1];
-
-        const s=
-            worm.segments[i];
-
-
-        const dx=
-            p.x-s.x;
-
-        const dy=
-            p.y-s.y;
-
-        const d=
-            Math.hypot(
-                dx,
-                dy
-            );
-
-
-        if(d>spacing){
-
-            s.x+=
-                dx/d*
-                (d-spacing);
-
-            s.y+=
-                dy/d*
-                (d-spacing);
-
-        }
-
-    }
-
-}
-
-
-/* =========================================================
-   PLAYER UPDATE
+   PLAYER MOVEMENT
 ========================================================= */
 
 function updatePlayer(dt){
 
-    let target;
+    let targetAngle;
 
 
-    if(joyActive){
+    if(joystickActive){
 
         if(
             Math.hypot(
-                joyX,
-                joyY
-            )>.08
+                joystickX,
+                joystickY
+            ) > .08
         ){
 
-            target=
+            targetAngle =
                 Math.atan2(
-                    joyY,
-                    joyX
+                    joystickY,
+                    joystickX
                 );
 
         }else{
 
-            target=
+            targetAngle =
                 player.angle;
 
         }
 
     }else{
 
-        const dx=
-            mouseX-W/2;
+        const dx =
+            mouseX -
+            screenW/2;
 
-        const dy=
-            mouseY-H/2;
+        const dy =
+            mouseY -
+            screenH/2;
 
 
         if(
             Math.hypot(
                 dx,
                 dy
-            )>8
+            ) > 10
         ){
 
-            target=
+            targetAngle =
                 Math.atan2(
                     dy,
                     dx
@@ -1647,7 +1464,7 @@ function updatePlayer(dt){
 
         }else{
 
-            target=
+            targetAngle =
                 player.angle;
 
         }
@@ -1655,66 +1472,82 @@ function updatePlayer(dt){
     }
 
 
-    let diff=
-        target-player.angle;
+    let difference =
+        targetAngle -
+        player.angle;
 
 
-    while(diff>Math.PI)
-        diff-=Math.PI*2;
+    while(
+        difference >
+        Math.PI
+    ){
 
-    while(diff<-Math.PI)
-        diff+=Math.PI*2;
-
-
-    player.angle+=
-        diff*
-        Math.min(
-            1,
-            dt*8
-        );
-
-
-    const usingBoost=
-        boost &&
-        player.boostEnergy>0;
-
-
-    const speed=
-        usingBoost?
-        player.boostSpeed:
-        player.normalSpeed;
-
-
-    player.x+=
-        Math.cos(
-            player.angle
-        )*
-        speed*
-        dt;
-
-
-    player.y+=
-        Math.sin(
-            player.angle
-        )*
-        speed*
-        dt;
-
-
-    if(usingBoost){
-
-        player.boostEnergy-=
-            dt*30;
-
-    }else{
-
-        player.boostEnergy+=
-            dt*16;
+        difference -=
+            Math.PI*2;
 
     }
 
 
-    player.boostEnergy=
+    while(
+        difference <
+        -Math.PI
+    ){
+
+        difference +=
+            Math.PI*2;
+
+    }
+
+
+    player.angle +=
+        difference *
+        Math.min(
+            1,
+            dt*7
+        );
+
+
+    const boosting =
+        boostPressed &&
+        player.boostEnergy>0;
+
+
+    const speed =
+        boosting
+        ? player.boostSpeed
+        : player.speed;
+
+
+    player.x +=
+        Math.cos(
+            player.angle
+        ) *
+        speed *
+        dt;
+
+
+    player.y +=
+        Math.sin(
+            player.angle
+        ) *
+        speed *
+        dt;
+
+
+    if(boosting){
+
+        player.boostEnergy -=
+            dt*28;
+
+    }else{
+
+        player.boostEnergy +=
+            dt*17;
+
+    }
+
+
+    player.boostEnergy =
         clamp(
             player.boostEnergy,
             0,
@@ -1722,49 +1555,50 @@ function updatePlayer(dt){
         );
 
 
-    player.x=
+    player.x =
         clamp(
             player.x,
-            25,
-            WORLD-25
+            20,
+            WORLD_SIZE-20
         );
 
 
-    player.y=
+    player.y =
         clamp(
             player.y,
-            25,
-            WORLD-25
+            20,
+            WORLD_SIZE-20
         );
 
 
-    updateSegments(
-        player
-    );
+    updateBody(player);
 
 }
 
 
 /* =========================================================
-   BOT AI
+   BOT MOVEMENT
 ========================================================= */
 
-function updateBot(bot,dt){
+function updateBot(
+    bot,
+    dt
+){
 
-    bot.aiTimer-=dt;
+    bot.aiTimer -= dt;
 
 
     if(bot.aiTimer<=0){
 
-        bot.aiTimer=
-            rand(
+        bot.aiTimer =
+            random(
                 .7,
                 2.2
             );
 
 
-        bot.targetAngle+=
-            rand(
+        bot.targetAngle +=
+            random(
                 -1.2,
                 1.2
             );
@@ -1772,19 +1606,21 @@ function updateBot(bot,dt){
     }
 
 
-    let nearest=null;
+    /* Find nearby food */
 
-    let nearestDistance=350;
+    let nearestFood=null;
+
+    let nearestDistance=220;
 
 
     for(
-        const food of foods
+        const f of food
     ){
 
-        const d=
+        const d =
             distance(
                 bot,
-                food
+                f
             );
 
 
@@ -1792,174 +1628,167 @@ function updateBot(bot,dt){
             d<nearestDistance
         ){
 
-            nearest=food;
-
             nearestDistance=d;
+
+            nearestFood=f;
 
         }
 
     }
 
 
-    if(nearest){
+    if(nearestFood){
 
-        bot.targetAngle=
+        bot.targetAngle =
             Math.atan2(
-                nearest.y-bot.y,
-                nearest.x-bot.x
+                nearestFood.y-bot.y,
+                nearestFood.x-bot.x
             );
 
     }
 
 
-    if(bot.x<150)
+    /* World borders */
+
+    if(bot.x<120)
         bot.targetAngle=0;
 
-    if(bot.x>WORLD-150)
+    if(bot.x>WORLD_SIZE-120)
         bot.targetAngle=Math.PI;
 
-    if(bot.y<150)
+    if(bot.y<120)
         bot.targetAngle=Math.PI/2;
 
-    if(bot.y>WORLD-150)
+    if(bot.y>WORLD_SIZE-120)
         bot.targetAngle=-Math.PI/2;
 
 
-    let diff=
-        bot.targetAngle-
+    let difference =
+        bot.targetAngle -
         bot.angle;
 
 
-    while(diff>Math.PI)
-        diff-=Math.PI*2;
-
-    while(diff<-Math.PI)
-        diff+=Math.PI*2;
-
-
-    bot.angle+=
-        diff*
-        dt*
-        2.4;
+    while(
+        difference >
+        Math.PI
+    )
+        difference -=
+            Math.PI*2;
 
 
-    bot.x+=
+    while(
+        difference <
+        -Math.PI
+    )
+        difference +=
+            Math.PI*2;
+
+
+    bot.angle +=
+        difference *
+        dt *
+        2.2;
+
+
+    bot.x +=
         Math.cos(
             bot.angle
-        )*
-        bot.normalSpeed*
+        ) *
+        bot.speed *
         dt;
 
 
-    bot.y+=
+    bot.y +=
         Math.sin(
             bot.angle
-        )*
-        bot.normalSpeed*
+        ) *
+        bot.speed *
         dt;
 
 
-    bot.x=
+    bot.x =
         clamp(
             bot.x,
-            25,
-            WORLD-25
+            20,
+            WORLD_SIZE-20
         );
 
 
-    bot.y=
+    bot.y =
         clamp(
             bot.y,
-            25,
-            WORLD-25
+            20,
+            WORLD_SIZE-20
         );
 
 
-    updateSegments(bot);
+    updateBody(bot);
 
 }
 
 
 /* =========================================================
-   FOOD EATING
+   EAT FOOD
 ========================================================= */
 
 function eatFood(worm){
 
     for(
-        let i=foods.length-1;
+        let i=food.length-1;
         i>=0;
         i--
     ){
 
-        const food=
-            foods[i];
+        const f=food[i];
 
 
         if(
             Math.hypot(
-                worm.x-food.x,
-                worm.y-food.y
+                worm.x-f.x,
+                worm.y-f.y
             )
             <
             worm.radius+
-            food.radius+
+            f.radius+
             8
         ){
 
-            foods.splice(
+            food.splice(
                 i,
                 1
             );
 
 
-            const growth=
-                Math.max(
-                    1,
-                    Math.floor(
-                        food.value/6
-                    )
-                );
+            worm.segments.push({
 
-
-            for(
-                let j=0;
-                j<growth;
-                j++
-            ){
-
-                const last=
+                x:
                     worm.segments[
                         worm.segments.length-1
-                    ];
+                    ].x,
 
+                y:
+                    worm.segments[
+                        worm.segments.length-1
+                    ].y
 
-                worm.segments.push({
-
-                    x:last.x,
-                    y:last.y
-
-                });
-
-            }
+            });
 
 
             if(!worm.isBot){
 
-                score+=
-                    food.value;
+                score += 10;
 
                 createParticles(
-                    food.x,
-                    food.y,
-                    food.color
+                    f.x,
+                    f.y,
+                    f.color
                 );
 
             }
 
 
-            foods.push(
-                newFood()
+            food.push(
+                createFood()
             );
 
         }
@@ -1970,42 +1799,38 @@ function eatFood(worm){
 
 
 /* =========================================================
-   COIN COLLECTION
+   COINS
 ========================================================= */
 
 function collectCoins(){
 
     for(
-        let i=coinsWorld.length-1;
+        let i=worldCoins.length-1;
         i>=0;
         i--
     ){
 
-        const c=
-            coinsWorld[i];
+        const c =
+            worldCoins[i];
 
 
-        const d=
+        const d =
             Math.hypot(
                 player.x-c.x,
                 player.y-c.y
             );
 
 
-        /* MAGNET */
+        /* Small magnet */
 
-        if(d<130){
+        if(d<110){
 
-            c.x+=
-                (
-                    player.x-c.x
-                )*
+            c.x +=
+                (player.x-c.x) *
                 .08;
 
-            c.y+=
-                (
-                    player.y-c.y
-                )*
+            c.y +=
+                (player.y-c.y) *
                 .08;
 
         }
@@ -2018,15 +1843,15 @@ function collectCoins(){
             7
         ){
 
-            coinsWorld.splice(
+            worldCoins.splice(
                 i,
                 1
             );
 
 
-            coins++;
+            coins += 1;
 
-            score+=10;
+            score += 20;
 
 
             saveCoins();
@@ -2039,8 +1864,8 @@ function collectCoins(){
             );
 
 
-            coinsWorld.push(
-                newCoin()
+            worldCoins.push(
+                createCoin()
             );
 
         }
@@ -2051,10 +1876,12 @@ function collectCoins(){
 
 
 /* =========================================================
-   BOT COLLISION
+   COLLISIONS
 ========================================================= */
 
-function collisionCheck(){
+function checkCollisions(){
+
+    /* Player with bot body */
 
     for(
         const bot of bots
@@ -2066,18 +1893,20 @@ function collisionCheck(){
             i++
         ){
 
-            const s=
+            const segment =
                 bot.segments[i];
 
 
             if(
                 Math.hypot(
-                    player.x-s.x,
-                    player.y-s.y
+                    player.x-
+                    segment.x,
+
+                    player.y-
+                    segment.y
                 )
                 <
-                player.radius+
-                10
+                player.radius+11
             ){
 
                 gameOver();
@@ -2091,6 +1920,8 @@ function collisionCheck(){
     }
 
 
+    /* Bot with player body */
+
     for(
         const bot of bots
     ){
@@ -2101,18 +1932,20 @@ function collisionCheck(){
             i++
         ){
 
-            const s=
+            const segment =
                 player.segments[i];
 
 
             if(
                 Math.hypot(
-                    bot.x-s.x,
-                    bot.y-s.y
+                    bot.x-
+                    segment.x,
+
+                    bot.y-
+                    segment.y
                 )
                 <
-                bot.radius+
-                10
+                bot.radius+11
             ){
 
                 killBot(bot);
@@ -2134,8 +1967,10 @@ function collisionCheck(){
 
 function killBot(bot){
 
-    const index=
-        bots.indexOf(bot);
+    const index =
+        bots.indexOf(
+            bot
+        );
 
 
     if(index===-1)
@@ -2149,19 +1984,18 @@ function killBot(bot){
 
 
     for(
-        const s of bot.segments
+        const segment
+        of bot.segments
     ){
 
-        foods.push({
+        food.push({
 
-            x:s.x,
-            y:s.y,
+            x:segment.x,
+            y:segment.y,
 
             radius:7,
 
-            color:"#ffd43b",
-
-            value:12
+            color:"#ffd43b"
 
         });
 
@@ -2175,43 +2009,53 @@ function killBot(bot){
     );
 
 
-    setTimeout(()=>{
+    setTimeout(
+        spawnBot,
+        1000
+    );
 
-        if(!running)
-            return;
-
-
-        const keys=
-            Object.keys(
-                snakes
-            );
+}
 
 
-        const skin=
-            keys[
-                Math.floor(
-                    Math.random()*
-                    keys.length
-                )
-            ];
+function spawnBot(){
+
+    if(!playing)
+        return;
 
 
-        bots.push(
-            newWorm(
-                rand(
-                    250,
-                    WORLD-250
-                ),
-                rand(
-                    250,
-                    WORLD-250
-                ),
-                snakes[skin].color,
-                true
-            )
+    const keys =
+        Object.keys(
+            snakeSkins
         );
 
-    },1000);
+
+    const skin =
+        keys[
+            Math.floor(
+                random(
+                    0,
+                    keys.length
+                )
+            )
+        ];
+
+
+    bots.push(
+        createWorm(
+            random(
+                150,
+                WORLD_SIZE-150
+            ),
+            random(
+                150,
+                WORLD_SIZE-150
+            ),
+            snakeSkins[
+                skin
+            ].color,
+            true
+        )
+    );
 
 }
 
@@ -2228,30 +2072,28 @@ function createParticles(
 
     for(
         let i=0;
-        i<12;
+        i<10;
         i++
     ){
 
         particles.push({
 
-            x,
-            y,
+            x:x,
+            y:y,
 
-            vx:
-                rand(
-                    -80,
-                    80
-                ),
+            vx:random(
+                -80,
+                80
+            ),
 
-            vy:
-                rand(
-                    -80,
-                    80
-                ),
+            vy:random(
+                -80,
+                80
+            ),
 
             life:1,
 
-            color
+            color:color
 
         });
 
@@ -2268,22 +2110,23 @@ function updateParticles(dt){
         i--
     ){
 
-        const p=
+        const p =
             particles[i];
 
 
-        p.x+=
+        p.x +=
             p.vx*dt;
 
-        p.y+=
+        p.y +=
             p.vy*dt;
 
-
-        p.life-=
+        p.life -=
             dt*1.8;
 
 
-        if(p.life<=0){
+        if(
+            p.life<=0
+        ){
 
             particles.splice(
                 i,
@@ -2303,20 +2146,20 @@ function updateParticles(dt){
 
 function updateCamera(dt){
 
-    camera.x+=
+    camera.x +=
         (
             player.x-camera.x
-        )*
+        ) *
         Math.min(
             1,
             dt*7
         );
 
 
-    camera.y+=
+    camera.y +=
         (
             player.y-camera.y
-        )*
+        ) *
         Math.min(
             1,
             dt*7
@@ -2331,45 +2174,50 @@ function updateCamera(dt){
 
 function drawBackground(){
 
-    ctx.fillStyle=
-        "#82c85d";
+    ctx.fillStyle =
+        "#78b957";
 
     ctx.fillRect(
         0,
         0,
-        W,
-        H
+        screenW,
+        screenH
     );
 
 
     /*
-       Soft grass pattern
+       Normal simple grass pattern
     */
 
-    const size=45;
+    const grid=50;
 
 
-    const startX=
-        -(camera.x%size);
+    const offsetX =
+        -(
+            camera.x % grid
+        );
 
-    const startY=
-        -(camera.y%size);
+
+    const offsetY =
+        -(
+            camera.y % grid
+        );
 
 
-    ctx.fillStyle=
-        "rgba(30,90,25,.09)";
+    ctx.fillStyle =
+        "rgba(35,90,25,.10)";
 
 
     for(
-        let x=startX-50;
-        x<W+50;
-        x+=size
+        let x=offsetX-50;
+        x<screenW+50;
+        x+=grid
     ){
 
         for(
-            let y=startY-50;
-            y<H+50;
-            y+=size
+            let y=offsetY-50;
+            y<screenH+50;
+            y+=grid
         ){
 
             ctx.beginPath();
@@ -2398,26 +2246,24 @@ function drawBackground(){
 function drawFood(){
 
     for(
-        const food of foods
+        const f of food
     ){
 
         ctx.save();
 
-        ctx.shadowBlur=10;
+        ctx.shadowBlur=7;
 
-        ctx.shadowColor=
-            food.color;
+        ctx.shadowColor=f.color;
 
-        ctx.fillStyle=
-            food.color;
+        ctx.fillStyle=f.color;
 
 
         ctx.beginPath();
 
         ctx.arc(
-            food.x,
-            food.y,
-            food.radius,
+            f.x,
+            f.y,
+            f.radius,
             0,
             Math.PI*2
         );
@@ -2436,13 +2282,13 @@ function drawFood(){
    DRAW COINS
 ========================================================= */
 
-function drawWorldCoins(){
+function drawCoins(){
 
     for(
-        const c of coinsWorld
+        const c of worldCoins
     ){
 
-        c.angle+=.05;
+        c.spin += .06;
 
 
         ctx.save();
@@ -2453,10 +2299,12 @@ function drawWorldCoins(){
         );
 
 
-        const scale=
+        const scale =
             .65+
             Math.abs(
-                Math.cos(c.angle)
+                Math.cos(
+                    c.spin
+                )
             )*.35;
 
 
@@ -2466,7 +2314,7 @@ function drawWorldCoins(){
         );
 
 
-        ctx.shadowBlur=14;
+        ctx.shadowBlur=12;
 
         ctx.shadowColor=
             "#ffd43b";
@@ -2491,7 +2339,7 @@ function drawWorldCoins(){
         ctx.shadowBlur=0;
 
         ctx.fillStyle=
-            "#8d6a00";
+            "#8c6800";
 
         ctx.font=
             "bold 14px Arial";
@@ -2523,7 +2371,7 @@ function drawWorldCoins(){
 function drawWorm(worm){
 
     /*
-       BODY
+       Draw tail first
     */
 
     for(
@@ -2533,12 +2381,12 @@ function drawWorm(worm){
         i--
     ){
 
-        const s=
+        const segment =
             worm.segments[i];
 
 
-        const radius=
-            worm.radius*
+        const radius =
+            worm.radius *
             (
                 1-
                 (
@@ -2553,8 +2401,10 @@ function drawWorm(worm){
         ctx.fillStyle=
             worm.color;
 
-        ctx.shadowBlur=
-            i===0?14:4;
+        ctx.shadowBlur =
+            i===0
+            ? 12
+            : 3;
 
         ctx.shadowColor=
             worm.color;
@@ -2563,8 +2413,8 @@ function drawWorm(worm){
         ctx.beginPath();
 
         ctx.arc(
-            s.x,
-            s.y,
+            segment.x,
+            segment.y,
             radius,
             0,
             Math.PI*2
@@ -2578,21 +2428,19 @@ function drawWorm(worm){
     }
 
 
-    /*
-       HEAD
-    */
+    /* Head */
 
-    const head=
+    const head =
         worm.segments[0];
 
 
-    ctx.font=
+    ctx.font =
         "20px Arial";
 
-    ctx.textAlign=
+    ctx.textAlign =
         "center";
 
-    ctx.textBaseline=
+    ctx.textBaseline =
         "middle";
 
     ctx.fillText(
@@ -2602,20 +2450,18 @@ function drawWorm(worm){
     );
 
 
-    /*
-       NAME
-    */
+    /* Name */
 
-    ctx.font=
+    ctx.font =
         "bold 11px Arial";
 
-    ctx.fillStyle=
-        "rgba(255,255,255,.92)";
+    ctx.fillStyle =
+        "white";
 
     ctx.fillText(
         worm.name,
         worm.x,
-        worm.y-29
+        worm.y-31
     );
 
 }
@@ -2633,14 +2479,15 @@ function drawParticles(){
 
         ctx.save();
 
-        ctx.globalAlpha=
+        ctx.globalAlpha =
             Math.max(
                 0,
                 p.life
             );
 
-        ctx.fillStyle=
+        ctx.fillStyle =
             p.color;
+
 
         ctx.beginPath();
 
@@ -2662,23 +2509,100 @@ function drawParticles(){
 
 
 /* =========================================================
+   MINIMAP
+========================================================= */
+
+function drawMinimap(){
+
+    miniCtx.clearRect(
+        0,
+        0,
+        120,
+        120
+    );
+
+
+    miniCtx.fillStyle=
+        "#70ae52";
+
+    miniCtx.fillRect(
+        0,
+        0,
+        120,
+        120
+    );
+
+
+    /* Bots */
+
+    for(
+        const bot of bots
+    ){
+
+        miniCtx.fillStyle =
+            bot.color;
+
+
+        miniCtx.beginPath();
+
+        miniCtx.arc(
+            bot.x/WORLD_SIZE*120,
+            bot.y/WORLD_SIZE*120,
+            3,
+            0,
+            Math.PI*2
+        );
+
+        miniCtx.fill();
+
+    }
+
+
+    /* Player */
+
+    if(player){
+
+        miniCtx.fillStyle =
+            "#20e28b";
+
+
+        miniCtx.beginPath();
+
+        miniCtx.arc(
+            player.x/WORLD_SIZE*120,
+            player.y/WORLD_SIZE*120,
+            4,
+            0,
+            Math.PI*2
+        );
+
+        miniCtx.fill();
+
+    }
+
+}
+
+
+/* =========================================================
    LEADERBOARD
 ========================================================= */
 
 function updateLeaderboard(){
 
-    const list=
+    const list =
         document.getElementById(
-            "lbList"
+            "leaderboardList"
         );
 
 
-    let players=[
+    const players = [
+
         {
             name:playerName,
             score:score,
             me:true
         }
+
     ];
 
 
@@ -2691,8 +2615,7 @@ function updateLeaderboard(){
             name:bot.name,
 
             score:
-                bot.segments.length*
-                10,
+                bot.segments.length*10,
 
             me:false
 
@@ -2707,23 +2630,23 @@ function updateLeaderboard(){
     );
 
 
-    players=
-        players.slice(
+    list.innerHTML =
+        players
+        .slice(
             0,
             7
-        );
-
-
-    list.innerHTML=
-        players.map(
-            (p,i)=>`
+        )
+        .map(
+            (p,index)=>`
 
             <div class="lbRow ${
-                p.me?"lbMe":""
+                p.me
+                ? "you"
+                : ""
             }">
 
                 <span>
-                    ${i+1}. ${p.name}
+                    ${index+1}. ${p.name}
                 </span>
 
                 <span>
@@ -2733,127 +2656,14 @@ function updateLeaderboard(){
             </div>
 
             `
-        ).join("");
+        )
+        .join("");
 
 }
 
 
 /* =========================================================
-   MINIMAP
-========================================================= */
-
-const miniCanvas=
-    document.getElementById(
-        "miniCanvas"
-    );
-
-const mini=
-    miniCanvas.getContext(
-        "2d"
-    );
-
-
-function drawMinimap(){
-
-    mini.clearRect(
-        0,
-        0,
-        135,
-        135
-    );
-
-
-    mini.fillStyle=
-        "#75b655";
-
-    mini.fillRect(
-        0,
-        0,
-        135,
-        135
-    );
-
-
-    /*
-       Food dots
-    */
-
-    mini.fillStyle=
-        "rgba(255,255,255,.45)";
-
-
-    for(
-        let i=0;
-        i<foods.length;
-        i+=8
-    ){
-
-        const f=
-            foods[i];
-
-
-        mini.fillRect(
-            f.x/WORLD*135,
-            f.y/WORLD*135,
-            1.5,
-            1.5
-        );
-
-    }
-
-
-    /*
-       Bots
-    */
-
-    for(
-        const bot of bots
-    ){
-
-        mini.fillStyle=
-            bot.color;
-
-
-        mini.beginPath();
-
-        mini.arc(
-            bot.x/WORLD*135,
-            bot.y/WORLD*135,
-            3,
-            0,
-            Math.PI*2
-        );
-
-        mini.fill();
-
-    }
-
-
-    /*
-       Player
-    */
-
-    mini.fillStyle=
-        "#00e5a8";
-
-
-    mini.beginPath();
-
-    mini.arc(
-        player.x/WORLD*135,
-        player.y/WORLD*135,
-        4,
-        0,
-        Math.PI*2
-    );
-
-    mini.fill();
-
-}
-
-
-/* =========================================================
-   HUD UPDATE
+   HUD
 ========================================================= */
 
 function updateHUD(){
@@ -2862,7 +2672,7 @@ function updateHUD(){
         .getElementById(
             "score"
         )
-        .textContent=
+        .textContent =
         score;
 
 
@@ -2870,7 +2680,7 @@ function updateHUD(){
         .getElementById(
             "length"
         )
-        .textContent=
+        .textContent =
         player.segments.length;
 
 
@@ -2878,7 +2688,7 @@ function updateHUD(){
         .getElementById(
             "coins"
         )
-        .textContent=
+        .textContent =
         coins;
 
 
@@ -2886,8 +2696,9 @@ function updateHUD(){
         .getElementById(
             "boostFill"
         )
-        .style.width=
-        player.boostEnergy+"%";
+        .style.width =
+        player.boostEnergy+
+        "%";
 
 
     updateLeaderboard();
@@ -2898,53 +2709,39 @@ function updateHUD(){
 
 
 /* =========================================================
-   SAVE COINS
-========================================================= */
-
-function saveCoins(){
-
-    localStorage.setItem(
-        "rishiCoins",
-        coins
-    );
-
-}
-
-
-/* =========================================================
    GAME OVER
 ========================================================= */
 
 function gameOver(){
 
-    if(!running)
+    if(!playing)
         return;
 
 
-    running=false;
+    playing=false;
 
 
-    const earned=
+    const earned =
         Math.max(
-            2,
+            1,
             Math.floor(
-                score/50
+                score/60
             )
         );
 
 
-    coins+=earned;
+    coins += earned;
 
     saveCoins();
 
 
-    if(score>best){
+    if(score>bestScore){
 
-        best=score;
+        bestScore=score;
 
         localStorage.setItem(
             "rishiBest",
-            best
+            bestScore
         );
 
     }
@@ -2954,7 +2751,7 @@ function gameOver(){
         .getElementById(
             "finalScore"
         )
-        .textContent=
+        .textContent =
         score;
 
 
@@ -2962,15 +2759,15 @@ function gameOver(){
         .getElementById(
             "bestScore"
         )
-        .textContent=
-        best;
+        .textContent =
+        bestScore;
 
 
     document
         .getElementById(
             "earnedCoins"
         )
-        .textContent=
+        .textContent =
         earned;
 
 
@@ -2978,39 +2775,35 @@ function gameOver(){
         .getElementById(
             "hud"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "leaderboard"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "minimap"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "gameOver"
         )
-        .classList.remove(
-            "hidden"
-        );
+        .style.display =
+        "flex";
 
 
-    updateMenus();
+    updateMenuCoins();
 
 }
 
@@ -3021,37 +2814,34 @@ function gameOver(){
 
 function openShop(){
 
-    running=false;
+    playing=false;
 
 
     document
         .getElementById(
             "startScreen"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "gameOver"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
-            "shopScreen"
+            "shop"
         )
-        .classList.remove(
-            "hidden"
-        );
+        .style.display =
+        "flex";
 
 
-    showShop("snake");
+    showSnakeShop();
 
 }
 
@@ -3060,36 +2850,33 @@ function closeShop(){
 
     document
         .getElementById(
-            "shopScreen"
+            "shop"
         )
-        .classList.add(
-            "hidden"
-        );
+        .style.display =
+        "none";
 
 
     document
         .getElementById(
             "startScreen"
         )
-        .classList.remove(
-            "hidden"
-        );
+        .style.display =
+        "flex";
 
 
-    updateMenus();
+    updateMenuCoins();
 
 }
 
 
-function showShop(type){
+function showSnakeShop(){
 
     document
         .getElementById(
             "snakeTab"
         )
-        .classList.toggle(
-            "active",
-            type==="snake"
+        .classList.add(
+            "active"
         );
 
 
@@ -3097,13 +2884,12 @@ function showShop(type){
         .getElementById(
             "faceTab"
         )
-        .classList.toggle(
-            "active",
-            type==="face"
+        .classList.remove(
+            "active"
         );
 
 
-    const grid=
+    const grid =
         document.getElementById(
             "shopGrid"
         );
@@ -3112,39 +2898,35 @@ function showShop(type){
     grid.innerHTML="";
 
 
-    if(type==="snake"){
+    Object.entries(
+        snakeSkins
+    ).forEach(
+        ([id,item])=>{
 
-        for(
-            const [id,item]
-            of Object.entries(
-                snakes
-            )
-        ){
-
-            const owned=
+            const owned =
                 ownedSnakes
                 .includes(id);
 
 
-            const div=
+            const div =
                 document.createElement(
                     "div"
                 );
 
 
-            div.className=
+            div.className =
                 "shopItem "+
                 (
-                    selectedSnake===id?
-                    "selected":
-                    ""
+                    selectedSnake===id
+                    ? "selected"
+                    : ""
                 );
 
 
-            div.innerHTML=`
+            div.innerHTML = `
 
                 <div
-                    class="skinPreview"
+                    class="skin"
                     style="
                         background:${item.color}
                     ">
@@ -3156,9 +2938,9 @@ function showShop(type){
 
                 <div class="itemPrice">
                     ${
-                        owned?
-                        "✓ OWNED":
-                        "🪙 "+item.price
+                        owned
+                        ? "✓ OWNED"
+                        : "🪙 "+item.price
                     }
                 </div>
 
@@ -3172,11 +2954,11 @@ function showShop(type){
                     selectedSnake=id;
 
                     localStorage.setItem(
-                        "rishiSnake",
+                        "rishiSelectedSnake",
                         id
                     );
 
-                    showShop("snake");
+                    showSnakeShop();
 
                     return;
 
@@ -3185,7 +2967,7 @@ function showShop(type){
 
                 if(coins>=item.price){
 
-                    coins-=
+                    coins -=
                         item.price;
 
 
@@ -3206,14 +2988,14 @@ function showShop(type){
 
 
                     localStorage.setItem(
-                        "rishiSnake",
+                        "rishiSelectedSnake",
                         id
                     );
 
 
                     saveCoins();
 
-                    showShop("snake");
+                    showSnakeShop();
 
                 }else{
 
@@ -3231,39 +3013,71 @@ function showShop(type){
             );
 
         }
+    );
 
-    }else{
 
-        for(
-            const [id,item]
-            of Object.entries(
-                faces
-            )
-        ){
+    updateMenuCoins();
 
-            const owned=
+}
+
+
+function showFaceShop(){
+
+    document
+        .getElementById(
+            "snakeTab"
+        )
+        .classList.remove(
+            "active"
+        );
+
+
+    document
+        .getElementById(
+            "faceTab"
+        )
+        .classList.add(
+            "active"
+        );
+
+
+    const grid =
+        document.getElementById(
+            "shopGrid"
+        );
+
+
+    grid.innerHTML="";
+
+
+    Object.entries(
+        faceSkins
+    ).forEach(
+        ([id,item])=>{
+
+            const owned =
                 ownedFaces
                 .includes(id);
 
 
-            const div=
+            const div =
                 document.createElement(
                     "div"
                 );
 
 
-            div.className=
+            div.className =
                 "shopItem "+
                 (
-                    selectedFace===id?
-                    "selected":
-                    ""
+                    selectedFace===id
+                    ? "selected"
+                    : ""
                 );
 
 
-            div.innerHTML=`
+            div.innerHTML = `
 
-                <div class="facePreview">
+                <div class="face">
                     ${item.icon}
                 </div>
 
@@ -3273,9 +3087,9 @@ function showShop(type){
 
                 <div class="itemPrice">
                     ${
-                        owned?
-                        "✓ OWNED":
-                        "🪙 "+item.price
+                        owned
+                        ? "✓ OWNED"
+                        : "🪙 "+item.price
                     }
                 </div>
 
@@ -3289,11 +3103,11 @@ function showShop(type){
                     selectedFace=id;
 
                     localStorage.setItem(
-                        "rishiFace",
+                        "rishiSelectedFace",
                         id
                     );
 
-                    showShop("face");
+                    showFaceShop();
 
                     return;
 
@@ -3302,7 +3116,7 @@ function showShop(type){
 
                 if(coins>=item.price){
 
-                    coins-=
+                    coins -=
                         item.price;
 
 
@@ -3323,14 +3137,14 @@ function showShop(type){
 
 
                     localStorage.setItem(
-                        "rishiFace",
+                        "rishiSelectedFace",
                         id
                     );
 
 
                     saveCoins();
 
-                    showShop("face");
+                    showFaceShop();
 
                 }else{
 
@@ -3348,26 +3162,25 @@ function showShop(type){
             );
 
         }
+    );
 
-    }
 
-
-    updateMenus();
+    updateMenuCoins();
 
 }
 
 
 /* =========================================================
-   MENU
+   MENU COINS
 ========================================================= */
 
-function updateMenus(){
+function updateMenuCoins(){
 
     document
         .getElementById(
             "menuCoins"
         )
-        .textContent=
+        .textContent =
         coins;
 
 
@@ -3375,14 +3188,14 @@ function updateMenus(){
         .getElementById(
             "shopCoins"
         )
-        .textContent=
+        .textContent =
         coins;
 
 }
 
 
 /* =========================================================
-   RENDER
+   DRAW GAME
 ========================================================= */
 
 function render(){
@@ -3390,8 +3203,8 @@ function render(){
     ctx.clearRect(
         0,
         0,
-        W,
-        H
+        screenW,
+        screenH
     );
 
 
@@ -3406,45 +3219,39 @@ function render(){
     */
 
     ctx.translate(
-        W/2-camera.x,
-        H/2-camera.y
+        screenW/2-camera.x,
+        screenH/2-camera.y
     );
 
 
     /*
-       WORLD BORDER
+       World border
     */
 
-    ctx.strokeStyle=
-        "rgba(30,85,25,.35)";
+    ctx.strokeStyle =
+        "rgba(30,80,25,.45)";
 
-    ctx.lineWidth=14;
+    ctx.lineWidth=12;
 
     ctx.strokeRect(
         0,
         0,
-        WORLD,
-        WORLD
+        WORLD_SIZE,
+        WORLD_SIZE
     );
 
 
-    /*
-       FOOD
-    */
+    /* Food */
 
     drawFood();
 
 
-    /*
-       COINS
-    */
+    /* Coins */
 
-    drawWorldCoins();
+    drawCoins();
 
 
-    /*
-       BOTS
-    */
+    /* Bots */
 
     for(
         const bot of bots
@@ -3455,22 +3262,16 @@ function render(){
     }
 
 
-    /*
-       PLAYER LAST
-    */
+    /* Player */
 
     if(player){
 
-        drawWorm(
-            player
-        );
+        drawWorm(player);
 
     }
 
 
-    /*
-       PARTICLES
-    */
+    /* Particles */
 
     drawParticles();
 
@@ -3481,26 +3282,27 @@ function render(){
 
 
 /* =========================================================
-   MAIN LOOP
+   GAME LOOP
 ========================================================= */
 
-let last=performance.now();
+let lastTime =
+    performance.now();
 
 
-function loop(now){
+function gameLoop(now){
 
-    if(!running)
+    if(!playing)
         return;
 
 
-    const dt=
+    const dt =
         Math.min(
-            (now-last)/1000,
+            (now-lastTime)/1000,
             .033
         );
 
 
-    last=now;
+    lastTime=now;
 
 
     updatePlayer(dt);
@@ -3518,9 +3320,7 @@ function loop(now){
     }
 
 
-    eatFood(
-        player
-    );
+    eatFood(player);
 
 
     for(
@@ -3534,9 +3334,10 @@ function loop(now){
 
     collectCoins();
 
-    collisionCheck();
+    checkCollisions();
 
-    if(!running)
+
+    if(!playing)
         return;
 
 
@@ -3550,79 +3351,326 @@ function loop(now){
 
 
     requestAnimationFrame(
-        loop
+        gameLoop
     );
 
 }
 
 
 /* =========================================================
-   LOADING
+   MOUSE
 ========================================================= */
 
-let progress=0;
+window.addEventListener(
+    "mousemove",
+    e=>{
+
+        mouseX=e.clientX;
+        mouseY=e.clientY;
+
+    }
+);
 
 
-const loadingTimer=
-    setInterval(()=>{
+window.addEventListener(
+    "mousedown",
+    ()=>{
 
-        progress+=5;
+        if(playing)
+            boostPressed=true;
 
-
-        if(progress>=100){
-
-            progress=100;
-
-            clearInterval(
-                loadingTimer
-            );
+    }
+);
 
 
-            setTimeout(()=>{
+window.addEventListener(
+    "mouseup",
+    ()=>{
 
-                document
-                    .getElementById(
-                        "loading"
-                    )
-                    .remove();
+        boostPressed=false;
 
-
-                document
-                    .getElementById(
-                        "startScreen"
-                    )
-                    .classList.remove(
-                        "hidden"
-                    );
+    }
+);
 
 
-            },250);
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+window.addEventListener(
+    "keydown",
+    e=>{
+
+        if(
+            e.code==="Space"
+        ){
+
+            e.preventDefault();
+
+            boostPressed=true;
 
         }
 
-
-        document
-            .getElementById(
-                "loadFill"
-            )
-            .style.width=
-            progress+"%";
+    }
+);
 
 
-        document
-            .getElementById(
-                "loadPercent"
-            )
-            .textContent=
-            progress+"%";
+window.addEventListener(
+    "keyup",
+    e=>{
+
+        if(
+            e.code==="Space"
+        ){
+
+            boostPressed=false;
+
+        }
+
+    }
+);
 
 
-    },45);
+/* =========================================================
+   MOBILE JOYSTICK
+========================================================= */
+
+const joystick =
+    document.getElementById(
+        "joystick"
+    );
+
+const joystickStick =
+    document.getElementById(
+        "joystickStick"
+    );
+
+
+function moveJoystick(
+    clientX,
+    clientY
+){
+
+    const rect =
+        joystick.getBoundingClientRect();
+
+
+    let dx =
+        clientX -
+        (
+            rect.left+
+            rect.width/2
+        );
+
+
+    let dy =
+        clientY -
+        (
+            rect.top+
+            rect.height/2
+        );
+
+
+    const max=43;
+
+    const length =
+        Math.hypot(
+            dx,
+            dy
+        );
+
+
+    if(length>max){
+
+        dx =
+            dx/length*max;
+
+        dy =
+            dy/length*max;
+
+    }
+
+
+    joystickX =
+        dx/max;
+
+    joystickY =
+        dy/max;
+
+
+    joystickStick.style.transform =
+        `translate(${dx}px,${dy}px)`;
+
+}
+
+
+joystick.addEventListener(
+    "touchstart",
+    e=>{
+
+        e.preventDefault();
+
+        joystickActive=true;
+
+        const touch =
+            e.touches[0];
+
+
+        moveJoystick(
+            touch.clientX,
+            touch.clientY
+        );
+
+    },
+    {passive:false}
+);
+
+
+joystick.addEventListener(
+    "touchmove",
+    e=>{
+
+        e.preventDefault();
+
+        const touch =
+            e.touches[0];
+
+
+        moveJoystick(
+            touch.clientX,
+            touch.clientY
+        );
+
+    },
+    {passive:false}
+);
+
+
+joystick.addEventListener(
+    "touchend",
+    e=>{
+
+        e.preventDefault();
+
+        joystickActive=false;
+
+        joystickX=0;
+        joystickY=0;
+
+
+        joystickStick.style.transform =
+            "translate(0,0)";
+
+    },
+    {passive:false}
+);
+
+
+/* =========================================================
+   BOOST BUTTON
+========================================================= */
+
+const boostButton =
+    document.getElementById(
+        "boostButton"
+    );
+
+
+boostButton.addEventListener(
+    "touchstart",
+    e=>{
+
+        e.preventDefault();
+
+        boostPressed=true;
+
+    },
+    {passive:false}
+);
+
+
+boostButton.addEventListener(
+    "touchend",
+    e=>{
+
+        e.preventDefault();
+
+        boostPressed=false;
+
+    },
+    {passive:false}
+);
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+let loadingValue=0;
+
+
+const loadingInterval =
+    setInterval(
+        ()=>{
+
+            loadingValue += 4;
+
+
+            if(
+                loadingValue>=100
+            ){
+
+                loadingValue=100;
+
+                clearInterval(
+                    loadingInterval
+                );
+
+
+                setTimeout(
+                    ()=>{
+
+                        document
+                            .getElementById(
+                                "loading"
+                            )
+                            .style.display =
+                            "none";
+
+
+                        updateMenuCoins();
+
+                    },
+                    300
+                );
+
+            }
+
+
+            document
+                .getElementById(
+                    "loadingProgress"
+                )
+                .style.width =
+                loadingValue+"%";
+
+
+            document
+                .getElementById(
+                    "loadingNumber"
+                )
+                .textContent =
+                loadingValue+"%";
+
+
+        },
+        35
+    );
 
 
 /* INITIAL */
 
-updateMenus();
+updateMenuCoins();
 
 </script>
 
